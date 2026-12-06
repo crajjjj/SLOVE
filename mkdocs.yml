@@ -57,6 +57,11 @@ nav:
   - Using with Hentairim & PPA: hentairim-and-ppa.md
   - Troubleshooting & Logs: troubleshooting.md
   - For Mod Authors: authors/integration.md
+  # docs/stylesheets/extra.css draws the "Community" divider above this entry
+  - Community Mods: community-mods.md
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
@@ -68,6 +73,9 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences
   - pymdownx.highlight:
       anchor_linenums: true
