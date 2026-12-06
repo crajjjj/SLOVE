@@ -1421,7 +1421,7 @@ Bool Function IsOralTongueActive()
 	;in no-penis geometry on P+ 2.18). The CUN-label path above already covers label-detected
 	;cunnilingus. Net effect vs the old code: same tongue as before, minus a confirmed dick.
 	Actor oralReceiver = OralReceiver()
-	if oralReceiver && HasPenis(oralReceiver) ;positively has a penis -> penis in mouth
+	if oralReceiver && MasterScript.HasPenis(oralReceiver) ;positively has a penis -> penis in mouth
 		return false
 	endif
 	return true
@@ -1430,13 +1430,8 @@ endfunction
 ;The crotch THIS actor's mouth is on (oral giver -> receiver). P+ only; its SEX separates
 ;cunnilingus (female) from a blowjob (a penis in the mouth, male), which a scene-level lick
 ;tag cannot when an MF scene carries both "cunnilingus" and "blowjob" tags. None if unresolved.
-;Male, futa or male creature. P+ GetSex, not legacy GetGender: GetGender returns the
-;actor base sex, so a female-base actor with a TNG penis skin is accounted for
-Bool Function HasPenis(Actor a)
-	int s = SexLab.GetSex(a) ;0 male, 1 female, 2 futa, 3 creature male, 4 creature female
-	return s == 0 || s == 2 || s == 3
-EndFunction
-
+;Callers ask the Director's HasPenis about it, not legacy GetGender: GetGender returns
+;the actor base sex, so a futa read as female and her blowjob as cunnilingus.
 Actor Function OralReceiver()
 	if !InteractionsLive()
 		return none
@@ -2238,7 +2233,7 @@ Bool Function MouthOccupiedByPenis()
 	endif
 	Actor rcv = OralReceiver()
 	if rcv
-		return HasPenis(rcv) ;penis crotch = penis in mouth
+		return MasterScript.HasPenis(rcv) ;penis crotch = penis in mouth
 	endif
 	return !SceneTagLickScene
 endfunction
