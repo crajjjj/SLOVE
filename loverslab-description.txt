@@ -63,6 +63,7 @@ Voice packs, every TOML setting, the willpower system, and diagnostics are kept 
 
 - Full getting-started guide: https://crajjjj.github.io/SLOVE/getting-started/
 - Voice packs (install & routing): https://crajjjj.github.io/SLOVE/packs/
+- Community mods (voice packs made for SLO VE): https://crajjjj.github.io/SLOVE/community-mods/
 - TOML configuration: https://crajjjj.github.io/SLOVE/config/
 - Willpower / resistance: https://crajjjj.github.io/SLOVE/resistance/
 - Using with Hentairim & Accurate Penetration: https://crajjjj.github.io/SLOVE/hentairim-and-ppa/
