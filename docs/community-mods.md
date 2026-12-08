@@ -26,6 +26,19 @@ Over 14,000 lines across 46 categories, with captions, `.lip` files and expressi
 - **Size:** 545 MB
 - **AI content:** yes
 
+### [Fortune vD](https://www.loverslab.com/files/file/53461-slo-ve-fortune-vd-voicepack/) by agent_perry
+
+`Voice pack` `vD` `Expressions`
+{ .mod-tags }
+
+A young, soft English female voice, submissive and unsure of herself but a needy slut when she wants it: she begs, asks for it harder or slower, and never gives orders.  
+In victim scenes she protests, calls on the Divines and curses her attacker; with a creature she is guilty and flustered. No femdom lines.  
+Lines fit the scene, mood and hole, hardly repeat within a scene, and all have `.lip` lipsync. Optional mouth-busy mode: no comments during blowjobs and licking.
+
+- **Needs:** latest SLO VE and AudioUtil
+- **Size:** 500 MB
+- **AI content:** yes
+
 ## vB voice packs
 
 ### [Karryn Voice Pack B](https://www.loverslab.com/files/file/52056-terarus-karryn-voice-pack-b-for-slove/) by Teraru
