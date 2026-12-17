@@ -655,6 +655,13 @@ control = "text"
 tip = "The same yield, keyed on StorageUtil int keys: while any listed key reads above 0 on an actor, SLO VE stops writing that face. Comma-separated key names, up to 16."
 
 [[setting]]
+key = "expressions.ppadrivesmouth"
+group = "Yielding to other mods"
+label = "Accurate Penetration opens the mouth"
+control = "flag"
+tip = "While Accurate Penetration measures a penis in an actor's mouth, its own mouth preset opens the jaw and SLO VE leaves the mouth alone; the rest of the face stays SLO VE's. Off keeps SLO VE's fixed blowjob mouth for the whole oral stage: use it if you removed that preset from Accurate Penetration's config."
+
+[[setting]]
 key = "expressions.printdebug"
 group = "Debug"
 label = "Debug log"

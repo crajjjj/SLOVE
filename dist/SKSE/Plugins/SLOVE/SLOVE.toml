@@ -171,8 +171,14 @@ ahegaoitems = ""
 # sets "TongueOn" per actor while its tongue is equipped. Comma-separated key
 # names, up to 16; harmless (reads 0) when the mod isn't installed.
 ahegaostoragekeys = "TongueOn"
-chancetostickouttongueduringintense = 30
-chancetostickouttongueduringattacking = 10
+ppadrivesmouth = 1             # while Accurate Penetration measures a penis in an actor's mouth,
+                               # its own mouth preset opens the jaw, and SLO VE writes the rest
+                               # of the face but leaves the mouth to it. 0 = SLO VE's fixed
+                               # blowjob mouth for the whole oral stage: set it if you removed
+                               # that preset from PPA's config. Off by itself when PPA's
+                               # EnableExpressionSystem is false
+chancetostickouttongueduringintense = 5
+chancetostickouttongueduringattacking = 2
 tonguemouthopenthreshold = 0.4 # jaw gate: min measured mouth-open for tongue. The SHAPE the mouth is
                                # held in while a tongue is out is not a TOML key: edit
                                # tongueoutphonemeoverride in StorageUtilData\SLOVE\*Expressions.json

@@ -89,6 +89,9 @@ and depth from the physics, rather than the animation's stage tag.
   fire on real penetration and depth, and the pull-out **gape SFX** reads the measured
   opening. Without PPA, SLO VE falls back to the animation's labels — everything still
   works, just less precise. PPA is an enhancement, never a requirement.
+- **The mouth during oral** is PPA's: its own mouth preset opens the jaw while it
+  measures a penis there, and SLO VE keeps the rest of the face but leaves the jaw to
+  it (`[expressions] ppadrivesmouth`).
 - If the gape sounds fire too early or late, tune the `[sfx] gape*` thresholds in
   [`SLOVE.toml`](config/slove.md).
 

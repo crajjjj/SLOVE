@@ -178,11 +178,18 @@ int enablebreathing = 1
 float breathingupdateinseconds = 0.55
 float tonguemouthopenthreshold = 0.4
 float smoothspeed = 0.75 ;Mfg Fix NG transition speed of the face writes (lower = faster, 0 = at once)
+bool YieldMouthToPPA = false ;expressions.ppadrivesmouth, and PPA's own expression system on (see PPAOwnsMouth)
+float PPAMouthSeenAt = 0.0 ;real time PPA last reported a partner at this actor's mouth
+bool PPAMouthLogged = false ;the yield state printdebug last reported, so it logs the edges only
+;how long the yield outlasts PPA's last mouth reading: bridges the frames where the tip
+;leaves the lips between strokes, so a pass landing on one keeps off the jaw
+Float Property PPAMouthHoldSeconds = 3.0 AutoReadOnly
 
 ;per-pass PPA snapshot (see FullExpressionPass) - the penetration checks read
 ;these instead of calling the bridge natives on every check
 int PassPPACtx = 0
 float PassPPADepth = 0.0
+int PassPPASites = 0 ;every partner's site, 1 << site (bit 2 = a partner at the mouth)
 ;intense flag cached at full-pass time so the 0.55s breathing tick doesn't
 ;re-derive it with StringUtil calls
 bool BreathIntense = false
@@ -344,10 +351,15 @@ Bool Function FullExpressionPass()
 	;times this cycle, and each native getter takes the bridge's lock
 	PassPPACtx = 0
 	PassPPADepth = 0.0
+	PassPPASites = 0
 	if SLOVE_PPA.IsConnected()
-		PassPPACtx = SLOVE_PPA.GetContext(actorref)
+		float[] ppaSnap = SLOVE_PPA.GetSnapshot(actorref)
+		PassPPACtx = SLOVE_PPA.CtxOf(ppaSnap)
 		if PassPPACtx > 0
-			PassPPADepth = SLOVE_PPA.GetDepth(actorref)
+			PassPPADepth = SLOVE_PPA.DepthOf(ppaSnap)
+		endif
+		if ppaSnap.length > 3
+			PassPPASites = ppaSnap[3] as int
 		endif
 	endif
 
@@ -417,10 +429,13 @@ Bool Function FullExpressionPass()
 		tonguearmorworn = EquippedTongue()
 	endif
 
+	;PPA opens this mouth itself while it measures a penis there: keep our phonemes off it
+	bool ppaMouth = PPAOwnsMouth()
+
 	if IsUnconcious()
 		MfgConsoleFunc.SetModifier(actorref, 0, 100) ;left blink
 		MfgConsoleFunc.SetModifier(actorref, 1, 100) ;right blink
-		if !AudioUtil.IsLipSyncActive(actorref) ;the DLL owns the jaw while a line plays
+		if !AudioUtil.IsLipSyncActive(actorref) && !ppaMouth ;the DLL (or PPA) owns the jaw
 			MfgConsoleFunc.SetPhoneme(actorref,0,60) ; aah
 		endif
 		BreathingAllowed = false
@@ -511,7 +526,8 @@ Bool Function FullExpressionPass()
 	;two channels it owns (0 Aah / 1 BigAah) to their CURRENT values so the smooth
 	;apply is a no-op on them while the rest of the face still updates. Skipped when
 	;the climax face owns the mouth (lipsync is blocked): apply the face's mouth in full.
-	if AudioUtil.IsLipSyncActive(actorref) && !LipSyncBlockedForFace
+	;Not needed while PPA has the mouth: the apply below then skips every phoneme.
+	if AudioUtil.IsLipSyncActive(actorref) && !LipSyncBlockedForFace && !ppaMouth
 		int curAah = MfgConsoleFunc.GetPhoneme(actorref, 0)
 		int curBigAah = MfgConsoleFunc.GetPhoneme(actorref, 1)
 		if curAah >= 0
@@ -533,7 +549,8 @@ Bool Function FullExpressionPass()
 	;driving the mouth. No-op when the tongue-out branch already set it, and (classic) inert
 	;while tongues stay gated off. The preset's zero channels (e.g. MFEE's 'oh') are left
 	;untouched.
-	if (EquippedTongue() || MFEEAddTongue) && !(AudioUtil.IsLipSyncActive(actorref) && !LipSyncBlockedForFace)
+	bool tongueHold = (EquippedTongue() || MFEEAddTongue) && !(AudioUtil.IsLipSyncActive(actorref) && !LipSyncBlockedForFace)
+	if tongueHold
 		if TongueHoldCount == 0 ;instance resumed from a save made before the hold list existed
 			BuildTongueHold()
 		endif
@@ -547,14 +564,27 @@ Bool Function FullExpressionPass()
 		endwhile
 	endif
 
+	;PPA has the mouth: apply the face without its 16 phonemes (Mfg Fix NG's open-mouth
+	;flag skips them), so PPA's own mouth preset drives the jaw from its measurement while
+	;eyes, brows and mood stay ours. A tongue hold keeps the phonemes: the tongue needs
+	;the jaw held open whatever PPA does with it.
+	bool skipPhonemes = ppaMouth && !tongueHold
+	if skipPhonemes != PPAMouthLogged
+		PPAMouthLogged = skipPhonemes
+		if skipPhonemes
+			printdebug("PPA measures a partner at the mouth - jaw left to PPA's mouth preset")
+		else
+			printdebug("PPA mouth yield over - SLO VE drives the jaw again")
+		endif
+	endif
 	;smoothspeed is Mfg Fix NG's per-actor transition speed (lower = faster, 0 = at
 	;once). It STAYS on the actor after this write and slides every channel toward
 	;its target at 1/speed units per second - AudioUtil's per-frame lipsync writes
 	;included. 0.75 blends the face nicely but smears an authored .lip file's
 	;articulation into a loudness-looking jaw; packs that ship lip files lower it.
-	MfgConsoleFuncExt.ApplyExpressionPresetSmooth(actorref, result, false, 0, 1.0, 1.0, 1.0, smoothspeed)
+	MfgConsoleFuncExt.ApplyExpressionPresetSmooth(actorref, result, skipPhonemes, 0, 1.0, 1.0, 1.0, smoothspeed)
 	BreathIntense = Isintense()
-	BreathingAllowed = !(mouthblowjob || MFEEAddTongue || MFEEAddAhegao || EquippedTongue() || IsKissing() || IsCunnilingus())
+	BreathingAllowed = !(ppaMouth || mouthblowjob || MFEEAddTongue || MFEEAddAhegao || EquippedTongue() || IsKissing() || IsCunnilingus())
 
 	AdvancePhase()
 
@@ -966,8 +996,8 @@ Function InitializeConfigandForms()
 	removetongueonblowjob = SLOVE_Config.GetInt("expressions.removetongueonblowjob", 1)
 	cunusetongue = SLOVE_Config.GetInt("expressions.cunusetongue", 1)
 	enableahegao = SLOVE_Config.GetInt("expressions.enableahegao", 1)
-	chancetostickouttongueduringintense = SLOVE_Config.GetInt("expressions.chancetostickouttongueduringintense", 30)
-	chancetostickouttongueduringattacking = SLOVE_Config.GetInt("expressions.chancetostickouttongueduringattacking", 10)
+	chancetostickouttongueduringintense = SLOVE_Config.GetInt("expressions.chancetostickouttongueduringintense", 5)
+	chancetostickouttongueduringattacking = SLOVE_Config.GetInt("expressions.chancetostickouttongueduringattacking", 2)
 	enableprintdebug = SLOVE_Config.GetInt("expressions.printdebug", 0)
 
 	enablebreathing = SLOVE_Config.GetInt("expressions.enablebreathing", 1)
@@ -978,6 +1008,9 @@ Function InitializeConfigandForms()
 	npcnonintenseexpressionupdateinseconds = SLOVE_Config.GetFloat("expressions.npcnonintenseexpressionupdateinseconds", 2.1)
 	npcintenseexpressionupdateinseconds = SLOVE_Config.GetFloat("expressions.npcintenseexpressionupdateinseconds", 1.6)
 	smoothspeed = SLOVE_Config.GetFloat("expressions.smoothspeed", 0.75)
+	;PPA's master switch for its face presets sits in its own config; with it off nothing
+	;would open the mouth, so keep ours. A missing file or key reads as PPA's default (on)
+	YieldMouthToPPA = SLOVE_Config.GetInt("expressions.ppadrivesmouth", 1) == 1 && TomlUtil.GetBool("SKSE/Plugins/accurate-penetration.toml", "General.EnableExpressionSystem", true)
 	;floors, the menu sliders' minimums: each of these re-arms the update loop, so a
 	;hand-edited zero would run a full pass every frame (breathing 0 still means off)
 	if pcnonintenseexpressionupdateinseconds < 0.5
@@ -1011,6 +1044,7 @@ Function InitializeConfigandForms()
 	printdebug("breathingupdateinseconds : "+breathingupdateinseconds)
 	printdebug("tonguemouthopenthreshold : "+tonguemouthopenthreshold)
 	printdebug("smoothspeed : "+smoothspeed)
+	printdebug("ppadrivesmouth (and PPA expressions on) : "+YieldMouthToPPA)
 	printdebug("pcnonintenseexpressionupdateinseconds : "+pcnonintenseexpressionupdateinseconds)
 	printdebug("pcintenseexpressionupdateinseconds : "+pcintenseexpressionupdateinseconds)
 	printdebug("npcnonintenseexpressionupdateinseconds : "+npcnonintenseexpressionupdateinseconds)
@@ -2019,6 +2053,29 @@ endfunction
 Bool Function IsSuckingoffOther()
 	return OralLabel == "SBJ" ||  OralLabel == "FBJ"
 endfunction
+
+;True while Accurate Penetration drives this actor's jaw. PPA ships a mouth preset of its
+;own ([[FacialPreset]] with Targets = ["Mouth"]): it opens the mouth just before the tip
+;reaches the lips, every frame, only while it measures a partner there. Our blowjob preset
+;is one fixed shape held for the whole SBJ/FBJ stage, and the two wrote the same channels
+;with different shapes. Keyed on PPA's reading (a partner at the mouth in this pass's
+;sites mask), not on the oral label, so a label that lags or misnames the stage yields
+;too. The hold keeps the yield through the frames between strokes. Off with
+;expressions.ppadrivesmouth = 0 (a user who removed PPA's mouth preset) or PPA's
+;[General] EnableExpressionSystem = false: then our preset drives the jaw as before.
+Bool Function PPAOwnsMouth()
+	if !YieldMouthToPPA
+		return false
+	endif
+	float now = Utility.GetCurrentRealTime()
+	if Math.LogicalAnd(PassPPASites, 2) != 0 ;1 << 1, PPA's Mouth site
+		PPAMouthSeenAt = now
+		return true
+	endif
+	;real time restarts with the game: a stamp from another session reads as negative
+	float since = now - PPAMouthSeenAt
+	return PPAMouthSeenAt > 0.0 && since >= 0.0 && since < PPAMouthHoldSeconds
+EndFunction
 
 
 Bool Function IsgettingPenetrated()
