@@ -1,0 +1,171 @@
+[center][size=6][b]SLO VE - Voices and Expressions[/b][/size]
+[size=3][i]Scene voices, facial expressions and body sounds for SexLab P+ and classic SexLab, driven live by what happens in the scene.[/i][/size][/center]
+
+SLO VE watches the running SexLab scene and plays voices, faces and body sounds in step with the stage, the intensity, the position and the measured penetration, for the player, NPCs and creatures alike. It works out of the box, is configured in plain text files, and has an optional in-game settings menu.
+
+[b]Adult mod (18+).[/b]
+
+[line]
+[size=5][b]What it does[/b][/size]
+
+[list]
+[*][b]Scene voices.[/b] Moans and spoken lines picked per stage, act and intensity, shuffled so a line does not repeat until the others have played. Orgasm build-up and climax cries, a huge-partner scenario, a victim scenario, a moans-only mode and separate volumes for the player, partners and climaxes.
+[*][b]Every participant is voiced.[/b] The player, male partners and female NPCs each speak with their own voice, and an NPC keeps the same voice from scene to scene. Creatures pant and growl on their own timing, from the game's own sounds. Scenes the player is not in are voiced too.
+[*][b]Female voices work out of the box[/b] on SexLab's own moan sets. A voice pack is a drop-in upgrade: put its sound files in a folder and it plays, and whatever the pack lacks is filled in from the stock moans.
+[*][b]Bundled audio.[/b] Eight male voice packs and the whole body-sound library ship with the mod.
+[*][b]Facial expressions.[/b] Live breathing, faces that follow the stage and intensity, tongue-out (ten bundled tongue models, with copies fitted for Khajiit, Argonians and UBE heads) and ahegao. A tongue only shows while the mouth is open.
+[*][b]Lipsync.[/b] Mouths move in time with every voice line. Nothing to bake.
+[*][b]Body sounds.[/b] Slushing, impacts, claps, kissing and oral sounds, plus one-shots on insertion, pull-out, kiss and oral contact. On SexLab P+ 2.19+ they follow the measured thrust speed; with Accurate Penetration they are timed on each thrust.
+[*][b]Gagged voice.[/b] A speaker wearing a gag switches to a muffled voice, and the mouth is left to the device.
+[*][b]Procedural stripping[/b] (on by default, one switch turns it off). In your own scenes an actor loses only the armor that is in the way of the act, at the moment the act begins: what covers the opening or the penis, the chest for a titfuck, a mask or closed helmet for oral. Boots, gloves, an open helmet, a long coat or a skirt that does not touch the opening stay on. Decided per armor from its mesh, and everything goes back on when the scene ends.
+[*][b]Armor swap[/b] (optional). During a scene the player wears the scene version of a listed outfit and gets the original back afterwards.
+[*][b]Willpower[/b] (optional). Each participant has willpower that drains while they are penetrated. At zero they break: broken voice lines and a broken face until they recover. Fully tunable, or off.
+[*][b]Milk[/b] (optional, with Oninus Lactis NG). Nipple squirts during scenes; with Milk Mod Economy they need and drain her milk.
+[/list]
+
+[line]
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][url=https://skse.silverlock.org/]SKSE64[/url]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url]
+[*][b]SexLab[/b]: either SexLab P+ 2.17 or newer, or classic SexLab SE 1.63. The installer asks which one you run.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/186249]AudioUtil[/url], current version: the audio engine SLO VE runs on. Without it there are no voices. Update it before you update SLO VE.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/13048]PapyrusUtil SE[/url]
+[*]Mfg Fix NG
+[/list]
+
+[b]On SexLab P+[/b], measured intensity, thrust-paced sounds, the contact one-shots and live oral detection need P+ 2.19 or newer. On 2.17 and 2.18 SLO VE runs on the scene's stage tags instead.
+
+[b]On classic SexLab[/b] you also need [url=https://www.loverslab.com/files/file/5240-sexlab-separate-orgasm/]SexLab Separate Orgasm (SLSO)[/url], with Separate Orgasms switched on in SexLab's menu, and SLATE with a Hentairim-convention tag database. Without the tag data every stage reads as foreplay.
+
+Optional, all detected automatically:
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url] (version 3): the in-game settings menu.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/133569]ConsoleUtil Extended[/url]: the console commands below.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/136366]Accurate Penetration[/url]: measured depth and gape for sounds, faces and willpower, and more specific NPC voices.
+[*]SOS or TNG: huge-partner detection.
+[*]MFEE: extended tongue and ahegao faces.
+[*]Devious Devices: the gagged voice.
+[*]SexLab Survival: SLO VE leaves the mouth to its ahegao.
+[*]Oninus Lactis NG, Milk Mod Economy: milk.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/92989]UBE 2.0[/url]: pick the UBE tongue option in the installer, or tongues are invisible on UBE heads.
+[/list]
+
+[line]
+[size=5][b]Installation[/b][/size]
+
+Install with a mod manager. The installer asks which SexLab you run, and offers two options: silencing SLO VE's contact sounds for Accurate Penetration users who prefer its own, and tongue support for UBE.
+
+[list=1]
+[*]Install the requirements first.
+[*]Install SLO VE and enable [font=Courier New]SLOVE.esp[/font]. It is ESL-flagged and can sit anywhere in the plugin order.
+[*][b]Let SLO VE win its files over AudioUtil.[/b] SLO VE ships its own AudioUtil settings, and they must overwrite AudioUtil's empty defaults or no actor finds a voice. In Mod Organizer 2: SLO VE below AudioUtil in the left pane.
+[*][b]In SexLab's menu, turn off SexLab's own facial expressions[/b], or the two fight over the mouth. SexLab's moans are silenced for you during a scene and given back afterwards.
+[*]Load or start a game and start any scene. On an existing save SLO VE is ready a few seconds after loading.
+[/list]
+
+Out of the box the player and female NPCs moan with SexLab's stock sets, men speak the bundled packs, creatures pant, faces move and body sounds play.
+
+[b]Already running Hentairim p+?[/b] Keep it for its animation tag data and switch its own voice, expression, sound and resistance modules off. Never let both drive the same scene.
+
+[b]Updating:[/b] install the new version over the old one. No clean save needed. An update replaces [font=Courier New]SLOVE.toml[/font], so keep a copy of your settings, or in Mod Organizer 2 keep the file in a small mod of your own that wins over SLO VE.
+
+[line]
+[size=5][b]Voice packs[/b][/size]
+
+A voice pack is a folder of sound files. There are no plugins to edit.
+
+[list]
+[*][font=Courier New]Sound\fx\SLOVE\F1[/font]: the player's voice.
+[*][font=Courier New]Sound\fx\SLOVE\F2[/font], [font=Courier New]F3[/font]: a follower's or partner's voice.
+[/list]
+
+Any Hentairim / IVDT-convention female pack works: you only need its sound files, not its plugin or scripts. Giving a follower her own voice, adding more slots and making your own pack are covered in the [url=https://crajjjj.github.io/SLOVE/packs/]voice pack guide[/url].
+
+[line]
+[size=5][b]Settings[/b][/size]
+
+With SKSE Menu Framework, open its Mod Control Panel (F1 by default) and pick SLO VE. Seven pages, each change saved as you make it:
+
+[list]
+[*][b]Director[/b]: scene detection, SexLab voice suppression, armor swap.
+[*][b]Voice[/b]: volumes, how often lines play, moans-only, intensity thresholds.
+[*][b]Expressions[/b]: faces, tongues, ahegao, how fast the face moves.
+[*][b]SFX[/b]: body sounds, thrust pacing, contact one-shots.
+[*][b]Resistance[/b]: willpower drain, break and recovery.
+[*][b]Milk[/b]: squirts and what they cost.
+[*][b]Stripping[/b]: procedural stripping and the slots it never touches.
+[/list]
+
+Hover a setting for what it does and its default. Volumes change at once, everything else from the next scene.
+
+Without the menu, edit [font=Courier New]Data\SKSE\Plugins\SLOVE\SLOVE.toml[/font] in a text editor; every setting is explained in the [url=https://crajjjj.github.io/SLOVE/config/slove/]reference[/url]. Voice slots and who speaks with which voice live in [font=Courier New]Data\SKSE\Plugins\AudioUtil\config\SLOVE_*.toml[/font].
+
+[line]
+[size=5][b]Questions and fixes[/b][/size]
+
+[b]Nobody makes a sound?[/b]
+Check that SLO VE wins its [font=Courier New].toml[/font] files over AudioUtil (step 3 above) and that AudioUtil is current. Then read [font=Courier New]Documents\My Games\Skyrim Special Edition\SKSE\AudioUtil.log[/font]: it names every voice slot it found and every one it did not.
+
+[b]Voices play but they never change with the scene?[/b]
+The animation has no stage tags. SLO VE reads Hentairim-convention tags, from the scene data on P+ or from SLATE on classic, and treats an untagged animation as foreplay throughout.
+
+[b]Faces twitch or the mouth snaps shut?[/b]
+SexLab's own expressions are still on. Turn them off in SexLab's menu.
+
+[b]Two sets of body sounds?[/b]
+Accurate Penetration plays its own. Pick "Silence contact SFX" in the installer, or switch one side off.
+
+[b]Clothes stay on, or the wrong piece comes off?[/b]
+Procedural stripping decides from each armor's mesh. [font=Courier New]slovetest strip[/font] shows what it found on the actor under the crosshair. To get SexLab's own stripping back, set [font=Courier New]enable = 0[/font] under [font=Courier New][strip][/font].
+
+[b]Something else?[/b]
+The [url=https://crajjjj.github.io/SLOVE/troubleshooting/]troubleshooting page[/url] lists the logs and what to post with a report.
+
+[line]
+[size=5][b]Console[/b][/size]
+
+With ConsoleUtil Extended.
+
+[list]
+[*][font=Courier New]slovetest dump[/font]: what SLO VE found: settings, the player's voice slot, whether the plugin, the DLL and Accurate Penetration are there.
+[*][font=Courier New]slovetest anim[/font]: during a scene, why this animation sounds the way it does: its tags and each actor's voice and labels.
+[*][font=Courier New]slovetest strip[/font]: what each worn armor covers. [font=Courier New]slovetest strip back[/font] puts taken-off armor on again.
+[*][font=Courier New]sloveconfig reload[/font]: read [font=Courier New]SLOVE.toml[/font] again after an edit.
+[*][font=Courier New]au reload[/font]: read the voice files again and rescan the voice folders.
+[/list]
+
+[line]
+[size=5][b]For mod authors[/b][/size]
+
+SLO VE re-broadcasts what it knows about a scene as [font=Courier New]SLOVE_*[/font] mod events, and a mod can silence an actor for a stage or a scene without needing SLO VE to compile:
+
+[code]akActor.SendModEvent("SLOVE_Mute_Scene", "MyMod")        ; no voice lines until the scene ends
+akActor.SendModEvent("SLOVE_Mute_Stage", "MyMod", 1.0)   ; this stage only, and hand over the face too
+akActor.SendModEvent("SLOVE_Unmute_Scene", "MyMod")[/code]
+
+Nothing happens when SLO VE is not installed. Events, storage keys and voice pack conventions are in the [url=https://crajjjj.github.io/SLOVE/authors/integration/]integration guide[/url].
+
+[line]
+[size=5][b]Documentation[/b][/size]
+
+[list]
+[*][url=https://crajjjj.github.io/SLOVE/getting-started/]Getting started[/url]
+[*][url=https://crajjjj.github.io/SLOVE/sexlab-flavours/]SexLab P+ and classic: what differs[/url]
+[*][url=https://crajjjj.github.io/SLOVE/packs/]Voice packs[/url]
+[*][url=https://crajjjj.github.io/SLOVE/community-mods/]Community mods: voice packs made for SLO VE[/url]
+[*][url=https://crajjjj.github.io/SLOVE/config/]Configuration[/url]
+[*][url=https://crajjjj.github.io/SLOVE/resistance/]Willpower[/url]
+[*][url=https://crajjjj.github.io/SLOVE/hentairim-and-ppa/]Using with Hentairim and Accurate Penetration[/url]
+[*][url=https://crajjjj.github.io/SLOVE/troubleshooting/]Troubleshooting and logs[/url]
+[/list]
+
+[line]
+[size=5][b]Source and license[/b][/size]
+
+GPL-3.0. Source, issues and changelog: [url=https://github.com/crajjjj/SLOVE]github.com/crajjjj/SLOVE[/url]
+
+[size=5][b]Credits[/b][/size]
+
+SLO VE is a standalone port of the IVDT scene-voice system from Hentairim by ShimizuModding, and stays compatible with voice packs made for it. Credit for that system goes to ShimizuModding and to the authors of those packs. Built on AudioUtil, CommonLibSSE-NG and SexLab.
