@@ -18,7 +18,7 @@ branch *is* the classic variant. `main` stays on P+.
   supplies the per-stage/per-position labels the whole label engine reads (see
   below). Without a tag database every label falls back to `LDI` (lead-in), and
   SLO VE will play only generic lead-in behaviour. The FOMOD's *SLO VE SLATE
-  Tags* option (since 0.8.4) installs one; SLATE itself is separate.
+  Tags* option (since 0.9.0) installs one; SLATE itself is separate.
 
 Install order: `SexLab 1.63 → SLSO → SLATE + tag database → AudioUtil → voice packs → SLO VE (last)`.
 

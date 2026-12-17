@@ -77,7 +77,7 @@ are kept generic, so they suit player-NPC and NPC-NPC scenes.
 Hentairim-convention stage and position labels (`1ASVP`, `5AENO`) for about
 3,900 animations in SLATE action-log format, with the stage sound codes and the
 scene tags SLO VE reads. Without stage labels every animation plays as foreplay.
-An option in SLO VE's installer since 0.8.4, and an optional file on SLO VE's
+An option in SLO VE's installer since 0.9.0, and an optional file on SLO VE's
 LoversLab page for tag updates between SLO VE releases. One log merging the
 Hentairim tag database and Updated Hentairim Tags (merge by BabyImpala), with
 SLO VE's fixes.

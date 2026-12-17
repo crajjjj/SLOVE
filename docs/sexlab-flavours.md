@@ -75,7 +75,7 @@ SexLab animation tags:
 SLO VE reads those tags directly, so **label fidelity on classic matches P+**.
 Install SLATE together with a Hentairim-convention tag database (the same tag data
 Hentairim uses). The installer's **Animation Tags** page installs one, *SLO VE
-SLATE Tags* (since 0.8.4): in SLATE's menu, import it, build the action list, save
+SLATE Tags* (since 0.9.0): in SLATE's menu, import it, build the action list, save
 and apply. On P+ the same option works through
 [slsbPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/202287), which
 patches the scene registries from it.
