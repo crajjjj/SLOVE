@@ -57,6 +57,19 @@ Prefer Accurate Penetration's own SFX? Disable SLO VE's body SFX in SLOVE.toml.
 Updating: install the new version over the old one and let it overwrite. No clean save needed for config/audio-only changes.
 
 
+ANIMATION TAGS (optional file on this page)
+
+SLO VE SLATE Tags - Hentairim-convention stage and position labels for about 3,900 animations in SLATE action-log format, plus the stage sound codes and scene tags SLO VE reads. Without stage labels every animation plays as foreplay. On SexLab P+ apply it with slsbPatcher; on classic SexLab with SLATE. Tag data by ShimizuModding (the Hentairim tag database) and Bigglsby (Updated Hentairim Tags), repacked unchanged plus two small fix logs.
+  https://www.nexusmods.com/skyrimspecialedition/mods/202287
+
+
+COMMUNITY VOICE PACKS
+
+- Fortune vD Voicepack by agent_perry: Fortune voice pack and expressions for SLO VE, over 13,000 speech lines with .lip files, tags and captions across 46 categories.
+  https://www.loverslab.com/files/file/53461-slo-ve-fortune-vd-voicepack/
+- Lily vD, Karryn B, SLO VE NPC Voices and the rest: https://crajjjj.github.io/SLOVE/community-mods/
+
+
 📖 MORE ON THE WIKI
 
 Voice packs, every TOML setting, the willpower system, and diagnostics are kept current in the docs so this page stays short:

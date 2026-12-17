@@ -70,6 +70,24 @@ are kept generic, so they suit player-NPC and NPC-NPC scenes.
 - **Size:** 1.01 GB
 - **AI content:** yes
 
+## Animation tags
+
+### [SLO VE SLATE Tags](https://www.loverslab.com/files/file/50264-slo-ve/) by crajjjj, tag data by ShimizuModding and Bigglsby
+
+`Tag data`
+{ .mod-tags }
+
+Hentairim-convention stage and position labels (`1ASVP`, `5AENO`) for about
+3,900 animations in SLATE action-log format, with the stage sound codes and the
+scene tags SLO VE reads. Without stage labels every animation plays as foreplay.
+An optional file on SLO VE's LoversLab page; the Hentairim tag database and
+Updated Hentairim Tags repacked unchanged, plus two small fix logs.
+
+- **Needs:** on SexLab P+, [slsbPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/202287)
+  to apply it; on classic SexLab, SLATE
+- **Size:** 0.3 MB
+- **AI content:** no
+
 ## Add your mod
 
 Made something for SLO VE? Open a pull request that adds it to this page.
@@ -105,6 +123,7 @@ Pick the tags that fit:
 | `Expressions` | Includes facial expression presets |
 | `Patch` | Changes or fixes another mod for SLO VE |
 | `Tool` | A utility for pack authors or users |
+| `Tag data` | Animation tags SLO VE reads (stage labels, scene tags) |
 
 **Rules**
 
