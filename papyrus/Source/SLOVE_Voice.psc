@@ -92,6 +92,9 @@ Float timeOfLastRecordedFemaleOrgasm = -20.0
 ;when her last climax STARTED. timeOfLastRecordedFemaleOrgasm moves to the cry's end
 ;for the 8 s "close again" guard; whose climax came later is judged on this one
 Float timeOfFemaleOrgasmStart = -20.0
+;when her reaction to her own climax last ended on an After Orgasm Comments line:
+;the scene-end orgasm comment skips that folder for 10 s after it
+Float timeOfLastAfterOrgasmReaction = -20.0
 Float timeOfLastRomanticRemark = 0.0
 Int timesGaped = 0 ;Number of times the female has been gaped for the current scene
 Int currentlyPlayingSoundCount = 0
@@ -832,7 +835,7 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 
 		SLOVE_Utils.SetOrgasming(MainFemaleActor, true)
 		printdebug("Female orgasm detected (Non-linear).")
-		;counted when her climax starts: the cry below waits for its sound, and a
+		;counted when her climax starts: the cry below waits for its sound, and an
 		;orgasm comment decided meanwhile (PlayEndingVarB, once per scene) read no climax
 		;of hers and lost "mine" for the scene
 		RecordFemaleOrgasm()
@@ -2052,27 +2055,31 @@ Function PossiblyRemarkOnCumLocationVarB()
 	;the location was snapshotted at his orgasm (CameInHole: her receiving side
 	;only, and only for a partner with something to spill); the labels have moved
 	;on since, so the direction is stated by the remark itself rather than re-derived
+	;SkipWait: PlayEndingVarB has just waited and checked that she is free. PlaySound's
+	;own 1-2 s pre-delay would reopen that window, and a cry starting inside it ducks
+	;pc_low, so the line would play muted with the once-per-scene latch spent
 	If locationOfLastPartnerOrgasm == 1
 		;Ending Orgasmed Inside Mouth
-		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", extraFacts = "theirs", actDir = "giv", actPlace = "oral")
+		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", SkipWait = true, extraFacts = "theirs", actDir = "giv", actPlace = "oral")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 2
 		;Ending Orgasmed Inside Pussy
-		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", extraFacts = "theirs", actDir = "rcv", actPlace = "vaginal")
+		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", SkipWait = true, extraFacts = "theirs", actDir = "rcv", actPlace = "vaginal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 3
 		;Ending Orgasmed Inside Ass
-		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
+		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", SkipWait = true, extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
-	ElseIf femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0
-		;somebody came, he did not finish in her (outside, a woman partner, no cock):
-		;the plain orgasm comment with the scene's climax fact. Untagged After Orgasm
-		;Comments lines must stay neutral (they also play when only he came). Nobody
-		;came, or no orgasm event was heard: silent, as before
-		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", extraFacts = EndingClimaxFacts())
+	ElseIf femaleRecordedOrgasmCount > 0 && MasterScript.GetTimeTotal() - timeOfLastAfterOrgasmReaction > 10.0
+		;she came, he did not finish in her (outside, a woman partner, no cock): her
+		;orgasm comment with the scene's climax fact. Only when SHE came: every B pack
+		;that predates the climax facts holds only her afterglow in After Orgasm
+		;Comments, untagged, so a scene where only he came stays silent, as before.
+		;Not within 10 s of her reaction to her climax, which just said this folder
+		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", SkipWait = true, extraFacts = EndingClimaxFacts())
 
 	EndIf
 EndFunction
@@ -3223,13 +3230,13 @@ Function PlayEndingVarB()
 	if Utility.RandomFloat(0.0, 1.0) < ChanceToCommentonNonIntenseStage	&& commentedcumlocation == false
 		if ASLisBroken()
 			;Ending Broken
-			PlaySound("GreetFamiliar", mainFemaleActor, debugtext = "Ending Broken", extraFacts = EndingClimaxFacts())
+			PlaySound("GreetFamiliar", mainFemaleActor, debugtext = "Ending Broken", SkipWait = true, extraFacts = EndingClimaxFacts())
 
 		elseif !femaleisvictim()
 			PossiblyRemarkOnCumLocationVarB()
 		elseif femaleisvictim()
 			;Ending Victim Comments
-			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "Ending Victim Comments", extraFacts = EndingClimaxFacts())
+			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "Ending Victim Comments", SkipWait = true, extraFacts = EndingClimaxFacts())
 		endif
 	else
 		PlayMoanonlyVarB()
@@ -3654,9 +3661,11 @@ Function ASLHandleFemaleOrgasmReactionVarB()
 	elseif ASLIsBroken() || ASLCurrentlyintense || isHugePP || timesGaped > 8
 		;After Orgasm Comments Intense
 		PlaySound("AskForPacingBreak", mainFemaleActor, soundPriority = 1 , debugtext="After Orgasm Comments Intense", extraFacts = "mine")
+		timeOfLastAfterOrgasmReaction = MasterScript.GetTimeTotal()
 	else
 		;After Orgasm Comments (guaranteed base line)
 		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1 , debugtext="After Orgasm Comments", extraFacts = "mine")
+		timeOfLastAfterOrgasmReaction = MasterScript.GetTimeTotal()
 	endif
 
 	ReacttoFemaleOrgasmNext = false
