@@ -89,6 +89,9 @@ Int currentStage = -1 ;Current stage of the scene that is currently playing
 Float timeOfLastStageStart = 0.0
 Float timeOfLastPartnerOrgasm = -20.0
 Float timeOfLastRecordedFemaleOrgasm = -20.0
+;when her last climax STARTED. timeOfLastRecordedFemaleOrgasm moves to the cry's end
+;for the 8 s "close again" guard; whose climax came later is judged on this one
+Float timeOfFemaleOrgasmStart = -20.0
 Float timeOfLastRomanticRemark = 0.0
 Int timesGaped = 0 ;Number of times the female has been gaped for the current scene
 Int currentlyPlayingSoundCount = 0
@@ -625,12 +628,13 @@ EndFunction
 ;climax fact for her scene-end lines: whose climax the scene had, as far as SLO VE
 ;heard it (SexLabOrgasmSeparate only - no event, no fact; a missing fact falls to
 ;the untagged lines, a guessed one would make a line lie). ONE fact: AudioUtil
-;keeps the first token of an axis and drops the rest, so when both came the later
-;climax wins, a tie goes to hers. Counted, not read off lastPartnerOrgasmActor:
+;keeps the first token of an axis and drops the rest, so when both came the climax
+;that STARTED later wins (her start stamp, not the cry-end one), a tie goes to hers.
+;Counted, not read off lastPartnerOrgasmActor:
 ;that one is set for a voiced male only, and a creature's or a woman's climax
 ;counts here too (RecordPartnerOrgasm)
 String Function EndingClimaxFacts()
-	if femaleRecordedOrgasmCount > 0 && (partnerOrgasmCount == 0 || timeOfLastRecordedFemaleOrgasm >= timeOfLastPartnerOrgasm)
+	if femaleRecordedOrgasmCount > 0 && (partnerOrgasmCount == 0 || timeOfFemaleOrgasmStart >= timeOfLastPartnerOrgasm)
 		return "mine"
 	elseif partnerOrgasmCount > 0
 		return "theirs"
@@ -870,7 +874,8 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 		CommentedClosetoOrgasm = false
 		;stamped again now the cry is over: the 8 s "close again" guard counts from
 		;the cry's end. The stamp at its start (RecordFemaleOrgasm above) covers an
-		;update that was already running when the cry began
+		;update that was already running when the cry began. Recency at the scene
+		;end reads timeOfFemaleOrgasmStart, which this leaves alone
 		timeOfLastRecordedFemaleOrgasm = MasterScript.GetTimeTotal()
 		ASLRemoveOrgasmSSquirt()
 		printdebug("Removed orgasm squirt effect.")
@@ -1167,10 +1172,12 @@ Function RecordPartnerOrgasm(Actor a_orgasmer)
 
 EndFunction
 
-;called when her climax starts; OnActorOrgasm stamps the time again after her cry
+;called when her climax starts. timeOfFemaleOrgasmStart stays there (EndingClimaxFacts);
+;OnActorOrgasm stamps timeOfLastRecordedFemaleOrgasm again after her cry (8 s guard)
 Function RecordFemaleOrgasm()
 	femaleRecordedOrgasmCount += 1
 	timeOfLastRecordedFemaleOrgasm = MasterScript.GetTimeTotal()
+	timeOfFemaleOrgasmStart = timeOfLastRecordedFemaleOrgasm
 
 EndFunction
 
@@ -2059,6 +2066,12 @@ Function PossiblyRemarkOnCumLocationVarB()
 		;Ending Orgasmed Inside Ass
 		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
+
+	ElseIf femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0
+		;he did not finish in her (outside, a woman partner, no cock) but somebody came:
+		;the plain send-off, with the scene's climax fact. Nobody came, or no orgasm
+		;event was heard: silent, as before
+		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", extraFacts = EndingClimaxFacts())
 
 	EndIf
 EndFunction
@@ -3147,10 +3160,12 @@ Function PlayEnding()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
-	;her climax began during the wait: her cry is playing, and a send-off now would be
-	;dropped behind it (PlaySound skips her low-priority lines while one plays) with
-	;the once-per-scene latch spent. The next update waits the cry out and says it then
-	if SLOVE_Utils.IsOrgasming(mainFemaleActor)
+	;another line of hers is playing on another thread - her climax cry, or her
+	;reaction to his climax, which usually lands right as the scene ends. PlaySound
+	;would drop the send-off behind it (her low-priority lines are skipped while one
+	;plays) with the once-per-scene latch spent. Return; the next update of this
+	;ending stage tries again (a scene that ends first loses the line, as on main)
+	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
 		return
 	endif
 	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
@@ -3189,10 +3204,12 @@ Function PlayEndingVarB()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
-	;her climax began during the wait: her cry is playing, and a send-off now would be
-	;dropped behind it (PlaySound skips her low-priority lines while one plays) with
-	;the once-per-scene latch spent. The next update waits the cry out and says it then
-	if SLOVE_Utils.IsOrgasming(mainFemaleActor)
+	;another line of hers is playing on another thread - her climax cry, or her
+	;reaction to his climax, which usually lands right as the scene ends. PlaySound
+	;would drop the send-off behind it (her low-priority lines are skipped while one
+	;plays) with the once-per-scene latch spent. Return; the next update of this
+	;ending stage tries again (a scene that ends first loses the line, as on main)
+	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
 		return
 	endif
 
