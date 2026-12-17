@@ -622,36 +622,31 @@ Actor Function LastOrgasmedPartner()
 	return mainMaleActor
 EndFunction
 
-;climax facts for every scene-end line SHE says: what happened at some point in this
-;scene, as far as SLO VE heard it (SexLabOrgasmSeparate only - no event, no fact; a
-;missing fact falls to the untagged lines, a guessed one would make a line lie).
-;Both when both came: facts are a set, so a mine pool and a theirs pool both qualify.
-;Counted, not read off lastPartnerOrgasmActor: that one is set for a voiced male
-;only, and a creature's or a woman's climax counts here too (RecordPartnerOrgasm).
-;A cum location is only recorded inside RecordPartnerOrgasm, so the Ending
-;Orgasmed Inside remarks always get "theirs" from this
+;climax fact for her scene-end lines: whose climax the scene had, as far as SLO VE
+;heard it (SexLabOrgasmSeparate only - no event, no fact; a missing fact falls to
+;the untagged lines, a guessed one would make a line lie). ONE fact: AudioUtil
+;keeps the first token of an axis and drops the rest, so when both came the later
+;climax wins, a tie goes to hers. Counted, not read off lastPartnerOrgasmActor:
+;that one is set for a voiced male only, and a creature's or a woman's climax
+;counts here too (RecordPartnerOrgasm)
 String Function EndingClimaxFacts()
-	String f = ""
-	if femaleRecordedOrgasmCount > 0
-		f = "mine"
+	if femaleRecordedOrgasmCount > 0 && (partnerOrgasmCount == 0 || timeOfLastRecordedFemaleOrgasm >= timeOfLastPartnerOrgasm)
+		return "mine"
+	elseif partnerOrgasmCount > 0
+		return "theirs"
 	endif
-	if partnerOrgasmCount > 0
-		f += " theirs"
-	endif
-	return f
+	return ""
 EndFunction
 
-;his post-nut line at the scene end is said in his voice, facts from his side:
-;"mine" only when the speaker is the partner who actually came, "theirs" when she did
+;his post-nut line at the scene end is said in his voice, fact from his side:
+;"mine" when the speaker is the partner who actually came, else "theirs" if she did
 String Function HisEndingClimaxFacts()
-	String f = ""
 	if lastPartnerOrgasmActor != None
-		f = "mine"
+		return "mine"
+	elseif femaleRecordedOrgasmCount > 0
+		return "theirs"
 	endif
-	if femaleRecordedOrgasmCount > 0
-		f += " theirs"
-	endif
-	return f
+	return ""
 EndFunction
 
 Function RegisterForTheEventsWeNeed()
@@ -2052,17 +2047,17 @@ Function PossiblyRemarkOnCumLocationVarB()
 	;on since, so the direction is stated by the remark itself rather than re-derived
 	If locationOfLastPartnerOrgasm == 1
 		;Ending Orgasmed Inside Mouth
-		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", extraFacts = EndingClimaxFacts(), actDir = "giv", actPlace = "oral")
+		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", extraFacts = "theirs", actDir = "giv", actPlace = "oral")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 2
 		;Ending Orgasmed Inside Pussy
-		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", extraFacts = EndingClimaxFacts(), actDir = "rcv", actPlace = "vaginal")
+		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", extraFacts = "theirs", actDir = "rcv", actPlace = "vaginal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 3
 		;Ending Orgasmed Inside Ass
-		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = EndingClimaxFacts(), actDir = "rcv", actPlace = "anal")
+		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	EndIf
@@ -3152,6 +3147,12 @@ Function PlayEnding()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
+	;her climax began during the wait: her cry is playing, and a send-off now would be
+	;dropped behind it (PlaySound skips her low-priority lines while one plays) with
+	;the once-per-scene latch spent. The next update waits the cry out and says it then
+	if SLOVE_Utils.IsOrgasming(mainFemaleActor)
+		return
+	endif
 	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
 
 	if commentedcumlocation == false && !femaleisvictim()
@@ -3188,6 +3189,12 @@ Function PlayEndingVarB()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
+	;her climax began during the wait: her cry is playing, and a send-off now would be
+	;dropped behind it (PlaySound skips her low-priority lines while one plays) with
+	;the once-per-scene latch spent. The next update waits the cry out and says it then
+	if SLOVE_Utils.IsOrgasming(mainFemaleActor)
+		return
+	endif
 
 	if Utility.RandomFloat(0.0, 1.0) < ChanceToCommentonNonIntenseStage	&& commentedcumlocation == false
 		if ASLisBroken()

@@ -240,9 +240,11 @@ A tagged (Variation-D) pack can split a folder by **whose** climax a line is abo
 | His climax is close | `Male Orgasm Soon ...`, `Foreplay Tease Orgasm`, `Penetrated Tell Male to Pull Out`, `Ready To Get Going` | `theirs` |
 | His climax: her reaction | `KneeJerk`, `Insertion Over The Top`, `Male Orgasmed Inside ...`, `Penetrated Comments Victim`, `Amused` | `theirs` |
 | His climax: his own cry and his joke after it | his own pack's `Orgasm`, `JokeAfterOrgasm` | `mine` |
-| Scene end, her send-off after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs`, plus `mine` if she came in the scene |
-| Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | `mine` if she came in the scene, `theirs` if a partner did, both if both did, none if neither |
-| Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came, `theirs` if she came |
+| Scene end, her send-off after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs` |
+| Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | the later climax of the scene: `mine` if hers, `theirs` if a partner's (a tie is hers), none if nobody came |
+| Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came, else `theirs` if she came |
+
+A request carries ONE climax fact: AudioUtil keeps the first token of an axis and drops the rest, so there is no "both came" request and no `[mine theirs]` pool. When both came, the scene end sends the later climax.
 
 `mine` therefore means two things on the oral folders and on `After Orgasm Comments`: her climax happening, and her reaction to it. The two never share a folder, so a pack can use one tag for both. `Broken Begging` carries no climax fact even though it falls back to `Orgasm Soon Comments`: it is begging while broken, not a climax coming.
 
