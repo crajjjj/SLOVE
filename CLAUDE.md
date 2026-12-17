@@ -35,7 +35,7 @@ powershell scripts\build.ps1        # run from repo root
 2. `Build-Plugin` (full build only): `xmake` in `skse\` with `--slove_version=<version>`, then `core-tests` against the shipped `SLOVE.toml`, then asserts (the DLL in `dist` is the one just built, its file version is the mod version, x64, no stray install folder).
 3. `Build-PPlus`: mirrors `papyrus\Source\*.psc` into `dist\Scripts\Source\`, runs Pyro on `SLOVE.ppj`.
 4. `Build-Classic`: derives `SLOVE-classic.ppj` and compiles `papyrus\classic\Source` into `dist-classic`.
-5. `Assert-VariantTypes`, then `Build-Fomod`: stages `Release\FOMOD`, checks that `Core` holds `SLOVE.dll`, the menu schema and the defaults (and no `.pdb`), and writes `Release\SLO_VE_v<version>.zip`.
+5. `Assert-VariantTypes`, then `Build-Fomod`: stages `Release\FOMOD` (Core, ClassicScripts, the generated PPACompat silent SFX, UBESupport, and SLATETags = the SLO VE SLATE Tags action log from `optional\SLATETags`, a byte-exact copy of `..\SLOVE Packs\SLOVE SLATE Tags`; a differing staged copy is a warning, see `optional\SLATETags\README.md`), checks that `Core` holds `SLOVE.dll`, the menu schema and the defaults (and no `.pdb`), and writes `Release\SLO_VE_v<version>.zip`.
 
 Switches: `-Variant PPlus|Classic` (that script set only, no plugin, no FOMOD), `-NoFomod`, `-NoPlugin` (scripts without the C++ toolchain; refused when a FOMOD would be packaged).
 

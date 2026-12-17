@@ -1,3 +1,6 @@
 # Vendored verbatim: keep its bytes exactly as taken, whatever core.autocrlf says.
 # scripts\check-config.ps1 compares its sha256 with the one in the README beside it.
 skse/extern/SKSEMenuFramework/SKSEMenuFramework.h -text
+# The SLATE tag log is copied from the SLO VE SLATE Tags staging folder: keep its
+# bytes exact so scripts\build.ps1 can compare it with the staged one.
+optional/SLATETags/** -text

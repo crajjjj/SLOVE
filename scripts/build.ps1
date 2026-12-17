@@ -402,6 +402,28 @@ function Build-Fomod {
         Write-Warning "UBESupport: optional\UBESupport\SLOVE_UBE_Support.esp not found - FOMOD's UBE option will install nothing. Author it with UBE loaded (optional\UBESupport\README.md)."
     }
 
+    # SLATETags = the SLO VE SLATE Tags action log (optional\SLATETags), the stage
+    # labels classic SexLab reads through SLATE and slsbPatcher applies on P+.
+    # Stored, not generated: a copy of the tags staging folder, which is the
+    # source of truth. A stale copy is a warning, not a failure (the staged log
+    # may be unreleased work); a missing or unparseable one fails, since the
+    # option is pre-checked in the installer.
+    $tagsSrc = Join-Path $root 'optional\SLATETags\SKSE'
+    $tagsLog = Join-Path $tagsSrc 'Plugins\SLATE\SLATE_ActionLog - SLOVE merged.json'
+    if (-not (Test-Path -LiteralPath $tagsLog)) { throw "SLATETags: $tagsLog is missing" }
+    try { $null = Get-Content -LiteralPath $tagsLog -Raw | ConvertFrom-Json } catch { throw "SLATETags: $tagsLog is not valid JSON: $_" }
+    $tagsStaging = $env:SLOVE_SLATE_TAGS
+    if (-not $tagsStaging) { $tagsStaging = Join-Path (Split-Path $root -Parent) 'SLOVE Packs\SLOVE SLATE Tags' }
+    $stagedLog = Join-Path $tagsStaging 'SKSE\Plugins\SLATE\SLATE_ActionLog - SLOVE merged.json'
+    if ((Test-Path -LiteralPath $stagedLog) -and
+        (Get-FileHash -LiteralPath $stagedLog).Hash -ne (Get-FileHash -LiteralPath $tagsLog).Hash) {
+        Write-Warning "SLATETags: optional\SLATETags differs from $stagedLog - copy the staged log over it if that one is the release (optional\SLATETags\README.md)"
+    }
+    $tagsStage = Join-Path $stage 'SLATETags'
+    New-Item -ItemType Directory -Force $tagsStage | Out-Null
+    Copy-Item $tagsSrc $tagsStage -Recurse -Force
+    Write-Host 'SLATETags: staged the SLO VE SLATE Tags action log' -ForegroundColor Cyan
+
     # The in-game menu ships in Core for both variants: the DLL built by this run,
     # its schema, and the generated defaults. Checked on the staging tree, before
     # an archive exists that could be uploaded without them.

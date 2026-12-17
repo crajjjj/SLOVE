@@ -74,7 +74,35 @@ SexLab animation tags:
 
 SLO VE reads those tags directly, so **label fidelity on classic matches P+**.
 Install SLATE together with a Hentairim-convention tag database (the same tag data
-Hentairim uses).
+Hentairim uses). The installer's **Animation Tags** page installs one, *SLO VE
+SLATE Tags* (since 0.8.4): in SLATE's menu, import it, build the action list, save
+and apply. On P+ the same option works through
+[slsbPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/202287), which
+patches the scene registries from it.
+
+!!! note "Which SLATE logs it replaces"
+    *SLO VE SLATE Tags* is one log that already holds the Hentairim tag
+    database. Remove or hide these from `SKSE\Plugins\SLATE`, or their older
+    codes come back next to the new ones: `Hentairim tags.json`,
+    `Hentairim tags billyy petite.json`, `Updated Hentairim Tags.json`,
+    `Hentairim Supplement Tags.json`, and the nine files of a separate
+    *SLO VE SLATE Tags* 1.0.0 or 1.1.0. From 1.2.0 the separate download is the
+    same file as the installer's (`SLATE_ActionLog - SLOVE merged.json`): keep
+    the newer copy and let it win the conflict.
+
+    Other mods' logs stay. `SLATE_ActionLog - OsmelMC.json` and
+    `SLATE_ActionLog - Nymra.json` come with Naked Defeat (OsmelMC's also with
+    Updated Hentairim Tags) and add scene tags that SexLab and other mods use to
+    pick animations (Aggressive, Furniture, Bound, BedOnly and the like), not
+    stage labels. `SLATE_ActionLog - ASL SFX.json` from Hentairim Sound Effects
+    can stay or go: the SLO VE log already holds its lines.
+
+    PPA's tag files are a different system and stay too:
+    `SKSE\Plugins\ppa-animation-tagging\*.json` tell PPA which hole or hand
+    each actor uses per stage, and neither SLATE nor this log touches them.
+    PPA ships its own (`assist_tags.json`); Updated Hentairim Tags adds
+    `aa_updated_ppa_tags.json`. So when you remove Updated Hentairim Tags, only
+    its files under `SKSE\Plugins\SLATE` need to go.
 
 !!! danger "Without a tag database, every label falls back to lead-in"
     SLO VE will run, but every actor reads as "lead-in" in every stage — you get

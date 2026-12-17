@@ -35,7 +35,7 @@ SLO VE ships as a **FOMOD installer**. Use a mod manager (MO2 recommended).
 
 1. **Install the hard requirements first**, each per its own instructions.
 2. **(Optional) Add female voice packs.** Females already work out of the box on SexLab's stock moans, but any Hentairim/IVDT pack is a drop-in upgrade. See [Installing & Routing Female Packs](packs/female.md). Male packs M1–M8 and the body-SFX library are **already bundled**.
-3. **Install SLO VE and pick your SexLab flavour.** The installer's **SexLab Framework** page offers *P+ (2.x)* or *SE 1.63 (classic) + SLSO* — see [SexLab Flavours](sexlab-flavours.md). Then enable `SLOVE.esp`; it is ESL-flagged (ESP-FE), so it costs no regular plugin slot and can sit anywhere in the plugin order.
+3. **Install SLO VE and pick your SexLab flavour.** The installer's **SexLab Framework** page offers *P+ (2.x)* or *SE 1.63 (classic) + SLSO*, see [SexLab Flavours](sexlab-flavours.md). The **Animation Tags** page installs *SLO VE SLATE Tags*, the stage labels SLO VE reads (recommended): classic SexLab imports them through SLATE, and on P+ you run [slsbPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/202287) after installing so they reach the scene registries. Then enable `SLOVE.esp`; it is ESL-flagged (ESP-FE), so it costs no regular plugin slot and can sit anywhere in the plugin order.
 4. **Set the conflict/priority order so SLO VE wins its files** — see below.
 5. **(Optional) Install soft dependencies** for the extra behaviour you want.
 6. **Start or load your game.** SLO VE's quest is start-game-enabled and ships a SEQ file, so it registers itself automatically — immediately on a new game, or within a few seconds of loading an existing save. Start any SexLab scene to hear it.

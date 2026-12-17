@@ -42,7 +42,9 @@ with Milk Mod Economy also installed, squirts require and drain her milk).
 - **Scene tag data**: labels resolve from Hentairim-convention scene tags
   (`3asvp` = stage 3, actor A, vaginal penetration) in your SexLab P+ scene
   registry. Untagged animations fall back to lead-in behavior. Tag data comes
-  from an existing tagged setup or a tag pack.
+  from an existing tagged setup or a tag pack. The installer's *SLO VE SLATE
+  Tags* option ships one (apply it with slsbPatcher on P+, through SLATE on
+  classic).
 
 ## Install order (MO2)
 

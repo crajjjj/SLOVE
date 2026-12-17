@@ -50,11 +50,12 @@ THIS OPTION HAS TWO EXTRA HARD REQUIREMENTS:
      SFX and milk triggers all key off. Let SLSO overwrite SexLab - its
      sslActorAlias override is what emits that event.
 
-  2. SLATE plus a Hentairim-convention tag database (e.g. "Hentairim tags.json"
-     in SKSE\Plugins\SLATE). SLATE applies the per-stage/per-position label codes
-     (1ASVP, 5BENI, ...) as SexLab animation tags, and those tags ARE the label
-     engine on classic. Without a tag database every label falls back to lead-in
-     and you will hear only generic behaviour.
+  2. SLATE plus a Hentairim-convention tag database. SLATE applies the
+     per-stage/per-position label codes (1ASVP, 5BENI, ...) as SexLab animation
+     tags, and those tags ARE the label engine on classic. Without a tag
+     database every label falls back to lead-in and you will hear only generic
+     behaviour. The next page installs one (SLO VE SLATE Tags); SLATE itself
+     you install separately.
 
 With both installed, label fidelity matches the P+ build. The one genuine
 difference is that classic has no node-collision physics, so physics-driven
@@ -69,6 +70,53 @@ Install order: SexLab 1.63 - SLSO - SLATE + tags - AudioUtil - voice packs - SLO
               </files>
               <typeDescriptor>
                 <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+
+          </plugins>
+        </group>
+
+      </optionalFileGroups>
+    </installStep>
+
+    <installStep name="Animation Tags">
+      <optionalFileGroups order="Explicit">
+
+        <group name="Stage and position labels" type="SelectAny">
+          <plugins order="Explicit">
+
+            <plugin name="SLO VE SLATE Tags">
+              <description>
+Stage and position labels for about 3,900 animations, in one SLATE action log
+(SKSE\Plugins\SLATE\SLATE_ActionLog - SLOVE merged.json). SLO VE reads these
+labels to know what every actor is doing in every stage: 1ASVP is stage 1,
+actor A, slow vaginal; 5AENO is stage 5, actor A, ending outside. An animation
+without them plays as foreplay from start to end. The log also carries the
+stage sound codes and the scene tags (Forced, Femdom, Necro, Sleeping, ...)
+SLO VE reads.
+
+Classic SexLab: needs SLATE. In SLATE's menu, import the file, build the
+action list, save and apply it.
+
+SexLab P+: P+ reads scene registries, not SLATE logs. Run slsbPatcher after
+installing (and after every update): it patches the installed registries from
+this log. Without slsbPatcher the file does nothing on P+.
+
+Data only: no plugin, no scripts, nothing in a save.
+
+Replaces these SLATE logs (remove them): Hentairim tags.json, Updated
+Hentairim Tags, Hentairim Supplement Tags and SLO VE SLATE Tags 1.0/1.1.
+Keep other SLATE logs, such as OsmelMC and Nymra, and PPA's tag files
+(SKSE\Plugins\ppa-animation-tagging): those are a different system.
+
+Tag data by ShimizuModding (the Hentairim tag database) and Bigglsby (Updated
+Hentairim Tags), merged into one log by BabyImpala.
+              </description>
+              <files>
+                <folder source="SLATETags" destination="" priority="4" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
               </typeDescriptor>
             </plugin>
 

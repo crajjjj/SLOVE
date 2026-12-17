@@ -57,9 +57,9 @@ Prefer Accurate Penetration's own SFX? Disable SLO VE's body SFX in SLOVE.toml.
 Updating: install the new version over the old one and let it overwrite. No clean save needed for config/audio-only changes.
 
 
-ANIMATION TAGS (optional file on this page)
+ANIMATION TAGS (in the installer, and an optional file on this page)
 
-SLO VE SLATE Tags - Hentairim-convention stage and position labels for about 3,900 animations in SLATE action-log format, plus the stage sound codes and scene tags SLO VE reads. Without stage labels every animation plays as foreplay. On SexLab P+ apply it with slsbPatcher; on classic SexLab with SLATE. Tag data by ShimizuModding (the Hentairim tag database) and Bigglsby (Updated Hentairim Tags), repacked unchanged plus two small fix logs.
+SLO VE SLATE Tags - Hentairim-convention stage and position labels for about 3,900 animations in SLATE action-log format, plus the stage sound codes and scene tags SLO VE reads. Without stage labels every animation plays as foreplay. Since 0.8.4 the SLO VE installer offers it on its Animation Tags page; the separate file here carries tag updates between SLO VE releases. On SexLab P+ apply it with slsbPatcher; on classic SexLab with SLATE. Tag data by ShimizuModding (the Hentairim tag database) and Bigglsby (Updated Hentairim Tags), merged into one log by BabyImpala, with SLO VE's fixes.
   https://www.nexusmods.com/skyrimspecialedition/mods/202287
 
 
