@@ -205,7 +205,7 @@ Everything above describes the **Variation-A** layout: the collapsed, camelCase-
 
 > **Gotcha:** the console `voice` line prints the internal *label*, which is not always the folder. The clearest example is `FemaleOrgasm` — that is an internal label used to drive the orgasm face; the folder it plays from is `Orgasm` (A) or a `Male Orgasmed …` / `Ending …` folder (B). The debug line now also prints the resolved folder in parentheses (`… (folder Orgasm)`) so you can see the real folder.
 
-The 69 B folder names below are the exact on-disk folder names (the authoritative source is `SLOVE_VoiceCategories.AllFemaleVariationBCategories()`). A clean B pack drops any A names it doesn't use to the fallback chain, so audit a B slot with the slot id (below) — the B pass is automatic.
+The B folder names below are the exact on-disk folder names. The authoritative list is `SLOVE_VoiceCategories.AllFemaleVariationBCategories()` (70 names); the one exception is the optional `Ending Comments`, which it leaves out on purpose so an audit never reports it missing. A clean B pack drops any A names it doesn't use to the fallback chain, so audit a B slot with the slot id (below) — the B pass is automatic.
 
 | Group | B folders |
 |---|---|
@@ -241,7 +241,7 @@ A tagged (Variation-D) pack can split a folder by **whose** climax a line is abo
 | His climax: her reaction | `KneeJerk`, `Insertion Over The Top`, `Male Orgasmed Inside ...`, `Penetrated Comments Victim`, `Amused` | `theirs` |
 | His climax: his own cry and his joke after it | his own pack's `Orgasm`, `JokeAfterOrgasm` | `mine` |
 | Scene end, her send-off after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs` |
-| Scene end, her send-off when somebody came but he did not finish in her (outside, a woman partner) | `Ending Comments`, only if the pack ships it; any other pack says nothing here (no fallback) | the climax that started later: `mine` or `theirs` |
+| Scene end, her send-off when somebody came but he did not finish in her (outside, a woman partner) | `Ending Comments`, only if the speaker's slot (or a pack on its fallback chain) ships it; any other pack says nothing here (no category fallback) | the climax that started later: `mine` or `theirs` |
 | Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | the climax of the scene that started later: `mine` if hers, `theirs` if a partner's (a tie is hers), none if nobody came |
 | Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came, else `theirs` if she came |
 
@@ -268,7 +268,7 @@ Writing lines for these pools:
 - **Keep the untagged lines of `After Orgasm Comments` neutral.** Broken / victim endings and `Ending Orgasmed Inside ...` fall back to that folder, broken / victim even when nobody came, and an untagged line is always a candidate. A line about her own climax belongs in the `mine` pool.
 - **Male packs: keep the untagged lines of `PostNutRemark` and `TeaseAggressivePartner` neutral.** When no voiced man came, the main partner still says them. A line about his own climax belongs in the `mine` pool.
 
-The `_TEMPLATE Voicepack` (Variation-B by default) in the *SLOVE Packs* set ships this full folder tree empty, ready to fill.
+The `_TEMPLATE Voicepack` (Variation-B by default) in the *SLOVE Packs* set ships this full folder tree empty, ready to fill; add the optional `Ending Comments` yourself if the pack wants that send-off.
 
 ## Auditing a pack
 
