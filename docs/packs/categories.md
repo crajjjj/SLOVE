@@ -228,6 +228,24 @@ When some of these are asked for (0.7.11):
 - **`Insertion Anal Comments`** follows the measured hole when Accurate Penetration reports one, like the `place` fact on the same line.
 - **`Penetrated Comments Victim`** and **`Penetrated Comments Victim Intense`** are also her remark as a victim when penetration starts or turns intense.
 
+### Climax facts (`mine` / `theirs`)
+
+A tagged (Variation-D) pack can split a folder by **whose** climax a line is about: a pool tagged `mine` or `theirs` plays only when the request carries that fact. Facts are the speaker's side, so on the partner's own line (his post-nut remark, his joke after his climax) `mine` is his climax. Every other line carries no climax fact, so a `mine` / `theirs` pool in another folder never plays.
+
+| When | Folders it reaches (B layout) | Climax fact |
+|---|---|---|
+| Her climax cry, and the oral pool she comes into with her mouth busy | `Orgasm`, `Male Orgasmed Inside Mouth`, `Blowjob Action Intense`, `Licking Intense`, `Rimjob Intense` | `mine` (she is coming now) |
+| Her climax is close | `Orgasm Soon Comments`, `Orgasm Soon Comments Intense` | `mine` |
+| Her reaction after her climax | `After Orgasm Comments`, `After Orgasm Comments Intense` | `mine` |
+| His climax is close | `Male Orgasm Soon ...`, `Foreplay Tease Orgasm`, `Penetrated Tell Male to Pull Out`, `Ready To Get Going` | `theirs` |
+| His climax: her reaction | `KneeJerk`, `Insertion Over The Top`, `Male Orgasmed Inside ...`, `Penetrated Comments Victim`, `Amused` | `theirs` |
+| His climax: his own cry and his joke after it | his own pack's `Orgasm`, `JokeAfterOrgasm` | `mine` |
+| Scene end, her send-off | `Ending Orgasmed Inside ...` | `theirs` |
+| Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | `mine` if she came in the scene, `theirs` if a partner did (creatures and women count), both if both did, none if neither |
+| Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came |
+
+`mine` therefore means two things on the oral folders and on `After Orgasm Comments`: her climax happening, and her reaction to it. The two never share a folder, so a pack can use one tag for both. `Broken Begging` carries no climax fact even though it falls back to `Orgasm Soon Comments`: it is begging while broken, not a climax coming.
+
 The `_TEMPLATE Voicepack` (Variation-B by default) in the *SLOVE Packs* set ships this full folder tree empty, ready to fill.
 
 ## Auditing a pack

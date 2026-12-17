@@ -622,6 +622,30 @@ Actor Function LastOrgasmedPartner()
 	return mainMaleActor
 EndFunction
 
+;climax facts for HER scene-end send-off: whose climaxes the scene had, both when both
+;came (facts are a set, so a mine pool and a theirs pool both qualify). Counted, not
+;read off lastPartnerOrgasmActor: that one is set for a voiced male only, and a
+;creature's or a woman's climax counts here too (RecordPartnerOrgasm)
+String Function EndingClimaxFacts()
+	String f = ""
+	if femaleRecordedOrgasmCount > 0
+		f = "mine"
+	endif
+	if partnerOrgasmCount > 0
+		f += " theirs"
+	endif
+	return f
+EndFunction
+
+;his post-nut line at the scene end is said in his voice, facts from his side:
+;"mine" only when the speaker is the partner who actually came
+String Function HisEndingClimaxFacts()
+	if lastPartnerOrgasmActor != None
+		return "mine"
+	endif
+	return ""
+EndFunction
+
 Function RegisterForTheEventsWeNeed()
 
 	RegisterForModEvent("AnimationEnd", "OnSceneEnd")
@@ -3101,35 +3125,35 @@ Function PlayEnding()
 
 	if AllowMaleVoice()
 		if MaleIsVictim()
-			PlaySound("TeaseAggressivePartner", mainFemaleActor, soundPriority = 2 , waitForCompletion = False ,debugtext = "TeaseAggressivePartner" , voiceActor = LastOrgasmedPartner())
+			PlaySound("TeaseAggressivePartner", mainFemaleActor, soundPriority = 2 , waitForCompletion = False ,debugtext = "TeaseAggressivePartner" , voiceActor = LastOrgasmedPartner(), extraFacts = HisEndingClimaxFacts())
 		else
-			PlaySound("PostNutRemark", mainFemaleActor, soundPriority = 2 , waitForCompletion = false ,debugtext = "PostNutRemark" , voiceActor = LastOrgasmedPartner())
+			PlaySound("PostNutRemark", mainFemaleActor, soundPriority = 2 , waitForCompletion = false ,debugtext = "PostNutRemark" , voiceActor = LastOrgasmedPartner(), extraFacts = HisEndingClimaxFacts())
 			if	CurrentPenetrationLvl() == 1
 				PlaySound("BlowjobActionSoft", mainFemaleActor, debugtext = "BlowjobActionSoft")
 			else
-				PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations")
+				PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
 			endif
 		endif
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
-	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations")
+	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
 
 	if commentedcumlocation == false && !femaleisvictim()
 		commentedcumlocation = true
 		PossiblyRemarkOnCumLocation()
 	elseif commentedorgasmremark == false  && Utility.RandomFloat(0.0, 1.0) < ChanceToCommentonNonIntenseStage
 		If	femaleisvictim() && Utility.RandomFloat(0, 1.0) < ChanceToCommentUnamused * 3
-			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "UnamusedEnd")
+			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "UnamusedEnd", extraFacts = EndingClimaxFacts())
 		elseif	femaleRecordedOrgasmCount > Utility.RandomInt(2, 3) && Utility.RandomFloat(0.0, 1.0) < ChanceToCommentonNonIntenseStage
-			PlaySound("MadeMeCumSoMuch", mainFemaleActor, soundPriority = 1 , debugtext = "MadeMeCumSoMuch")
+			PlaySound("MadeMeCumSoMuch", mainFemaleActor, soundPriority = 1 , debugtext = "MadeMeCumSoMuch", extraFacts = EndingClimaxFacts())
 		else
-			PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations")
+			PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
 		EndIf
 	elseif MasterScript.HasSceneTag("femdom") && Utility.RandomFloat(0.0, 1.0) < ChanceToCommentononAttackingStage
-		PlaySound("Amused", mainFemaleActor,debugtext = "Amused")
+		PlaySound("Amused", mainFemaleActor,debugtext = "Amused", extraFacts = EndingClimaxFacts())
 	else
-		PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations")
+		PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
 	endif
 
 endfunction
@@ -3141,9 +3165,9 @@ Function PlayEndingVarB()
 
 	if AllowMaleVoice()
 		if MaleIsVictim()
-			PlaySound("TeaseAggressivePartner", mainFemaleActor, soundPriority = 2 , waitForCompletion = False ,debugtext = "TeaseAggressivePartner" , voiceActor = LastOrgasmedPartner())
+			PlaySound("TeaseAggressivePartner", mainFemaleActor, soundPriority = 2 , waitForCompletion = False ,debugtext = "TeaseAggressivePartner" , voiceActor = LastOrgasmedPartner(), extraFacts = HisEndingClimaxFacts())
 		else
-			PlaySound("PostNutRemark", mainFemaleActor, soundPriority = 2 , waitForCompletion = false ,debugtext = "PostNutRemark" , voiceActor = LastOrgasmedPartner())
+			PlaySound("PostNutRemark", mainFemaleActor, soundPriority = 2 , waitForCompletion = false ,debugtext = "PostNutRemark" , voiceActor = LastOrgasmedPartner(), extraFacts = HisEndingClimaxFacts())
 		endif
 		PlayMoanonlyVarB()
 	endif
@@ -3151,21 +3175,15 @@ Function PlayEndingVarB()
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
 
 	if Utility.RandomFloat(0.0, 1.0) < ChanceToCommentonNonIntenseStage	&& commentedcumlocation == false
-		;the broken / victim send-off answers HIS climax only when he had one this
-		;scene: these fall to After Orgasm Comments, whose pools also answer hers
-		String climax = ""
-		if lastPartnerOrgasmActor != None
-			climax = "theirs"
-		endif
 		if ASLisBroken()
 			;Ending Broken
-			PlaySound("GreetFamiliar", mainFemaleActor, debugtext = "Ending Broken", extraFacts = climax)
+			PlaySound("GreetFamiliar", mainFemaleActor, debugtext = "Ending Broken", extraFacts = EndingClimaxFacts())
 
 		elseif !femaleisvictim()
 			PossiblyRemarkOnCumLocationVarB()
 		elseif femaleisvictim()
 			;Ending Victim Comments
-			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "Ending Victim Comments", extraFacts = climax)
+			PlaySound("UnamusedEnd", mainFemaleActor, soundPriority = 1 ,debugtext = "Ending Victim Comments", extraFacts = EndingClimaxFacts())
 		endif
 	else
 		PlayMoanonlyVarB()
@@ -3199,28 +3217,28 @@ function ASLPlayMaleClosetoOrgasmComments()
 	;Teasing Male Close to Orgasm
 	if IsStimulatingOthers() && !IsgettingPenetrated() && !IsGettingStimulated() && HasCock(mainMaleActor) ;a partner who can FINISH: male, MALE CREATURE or schlonged futa. IsVoicedMale answers "can speak", and HasSchlong rejects gender>1, so unifying on it dropped the old getsex==2 arm and every beast partner silently lost this beat
 
-		PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "ReadyToGetGoing")
+		PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "ReadyToGetGoing", extraFacts = "theirs")
 
 	elseif	mainFemaleEnjoyment > femaleorgasmhypeenjoyment && !femaleisvictim() && IsgettingPenetrated()
 
-		PlaySound("CumTogetherTease", mainFemaleActor, soundPriority = 1 , debugtext = "CumTogetherTease")
+		PlaySound("CumTogetherTease", mainFemaleActor, soundPriority = 1 , debugtext = "CumTogetherTease", extraFacts = "theirs")
 
 	elseif  FemaleIsVictim() && IsgettingPenetrated()
 
-		PlaySound("PullOut", mainFemaleActor, soundPriority = 2 , debugtext = "PullOut")
+		PlaySound("PullOut", mainFemaleActor, soundPriority = 2 , debugtext = "PullOut", extraFacts = "theirs")
 	elseif IsEarlyToCum()	&& !ASLCurrentlyintense && !femaleisvictim() && IsgettingPenetrated()
 
-		PlaySound("MaleCloseAlready", mainFemaleActor, soundPriority = 1 , debugtext = "MaleCloseAlready" )
+		PlaySound("MaleCloseAlready", mainFemaleActor, soundPriority = 1 , debugtext = "MaleCloseAlready" , extraFacts = "theirs")
 	elseif IsFemdom() && !ASLCurrentlyintense
 
-		PlaySound("MaleCloseNotice", mainFemaleActor, soundPriority = 1 , debugtext = "MaleCloseNotice")
+		PlaySound("MaleCloseNotice", mainFemaleActor, soundPriority = 1 , debugtext = "MaleCloseNotice", extraFacts = "theirs")
 
 	elseif ASLCurrentlyintense  && IsgettingPenetrated()
 
-		PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmIntense")
+		PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmIntense", extraFacts = "theirs")
 	elseif  IsgettingPenetrated()
 
-		PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmSoft")
+		PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmSoft", extraFacts = "theirs")
 
 	endif
 
@@ -3245,18 +3263,18 @@ function ASLPlayMaleClosetoOrgasmCommentsVarB()
 
 	if !FemaleIsVictim() && IsStimulatingOthers() && !IsgettingPenetrated() && HasCock(mainMaleActor) ;a partner who can FINISH - see the twin gate above
 		if IsGettingStimulated()
-			PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "Ready To Get Going")
+			PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "Ready To Get Going", extraFacts = "theirs")
 		else
 			;Foreplay Tease Orgasm
-			PlaySound("WantMore", mainFemaleActor, debugtext = "Foreplay Tease Orgasm")
+			PlaySound("WantMore", mainFemaleActor, debugtext = "Foreplay Tease Orgasm", extraFacts = "theirs")
 		endif
 
 	elseif  FemaleIsVictim() && IsgettingPenetrated()
 		;Penetrated Tell Male to Pull Out
-		PlaySound("PullOut", mainFemaleActor, soundPriority = 2 , debugtext = "Penetrated Tell Male to Pull Out")
+		PlaySound("PullOut", mainFemaleActor, soundPriority = 2 , debugtext = "Penetrated Tell Male to Pull Out", extraFacts = "theirs")
 	elseif IsFemdom() && IsgettingPenetrated()
 		;Male Orgasm Soon Femdom
-		PlaySound("MaleCloseNotice", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Femdom")
+		PlaySound("MaleCloseNotice", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Femdom", extraFacts = "theirs")
 	;Branch on the ACT, not on a penetration level the arm below has already
 	;excluded: under IsgettingPenetrated(), CurrentPenetrationLvl() answers anal (3)
 	;or vaginal (2) before it ever reaches its oral case, so both of its == 1 arms
@@ -3268,15 +3286,15 @@ function ASLPlayMaleClosetoOrgasmCommentsVarB()
 	;serviced - that beat asks for nothing, and keeps its old fall-through.
 	elseif !femaleisvictim() && IsSuckingoffOther()
 		;Male Orgasm Soon Ask For Oral Cum
-		PlaySound("AskForOralCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Oral Cum", actDir = OralDir(), actPlace = "oral")
+		PlaySound("AskForOralCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Oral Cum", actDir = OralDir(), actPlace = "oral", extraFacts = "theirs")
 	elseif	!femaleisvictim() && IsgettingPenetrated()
 		if Isintense()
 			if CurrentPenetrationLvl() == 2
 				;Male Orgasm Soon Ask For Vaginal Cum Intense
-				PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Vaginal Cum Intense")
+				PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Vaginal Cum Intense", extraFacts = "theirs")
 			elseif CurrentPenetrationLvl() == 3
 				;Male Orgasm Soon Ask for Anal Cum Intense
-				PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Anal Cum Intense")
+				PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Anal Cum Intense", extraFacts = "theirs")
 			else
 				;level 0: CurrentPenetrationLvl() answers 0 while she is stimulating
 				;someone, which coincides with penetration. (Its other level-0 cause,
@@ -3284,23 +3302,23 @@ function ASLPlayMaleClosetoOrgasmCommentsVarB()
 				;Without this the arm was entered and played nothing. debugtext == the
 				;category, so no B remap - it falls through the alias/fallback ladder
 				;like the A twin's neutral penetrated beat.
-				PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmIntense")
+				PlaySound("TeaseMaleCloseToOrgasmIntense", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmIntense", extraFacts = "theirs")
 			EndIf
 		else
 			if CurrentPenetrationLvl() == 2
 				;Male Orgasm Soon Ask For Vaginal Cum
-				PlaySound("AskForVaginalCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Vaginal Cum")
+				PlaySound("AskForVaginalCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Vaginal Cum", extraFacts = "theirs")
 			elseif CurrentPenetrationLvl() == 3
 				;Male Orgasm Soon Ask For Anal Cum
-				PlaySound("AskForAnalCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Anal Cum")
+				PlaySound("AskForAnalCum", mainFemaleActor, soundPriority = 1 , debugtext = "Male Orgasm Soon Ask For Anal Cum", extraFacts = "theirs")
 			else
 				;level 0 under penetration - see the intense twin above
-				PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmSoft")
+				PlaySound("TeaseMaleCloseToOrgasmSoft", mainFemaleActor, soundPriority = 1 , debugtext = "TeaseMaleCloseToOrgasmSoft", extraFacts = "theirs")
 			EndIf
 		endif
 	elseif !femaleisvictim() && IsStimulatingOthers()
 		;Foreplay Tease Orgasm
-		PlaySound("WantMore", mainFemaleActor, soundPriority = 1 , debugtext = "Foreplay Tease Orgasm")
+		PlaySound("WantMore", mainFemaleActor, soundPriority = 1 , debugtext = "Foreplay Tease Orgasm", extraFacts = "theirs")
 	else
 		PlayMoanonlyVarB()
 	endif
@@ -3326,27 +3344,27 @@ Function ASLPlayFemaleOrgasmHype()
 		if IsSuckingoffOther()
 			PlaySound("BlowjobRemarks", mainFemaleActor, debugtext = "BlowjobRemarks")
 		elseif (IsStimulatingOthers() || IsGettingStimulated()) && !femaleisvictim() && !IsgettingPenetrated()
-			PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "ReadyToGetGoing")
+			PlaySound("ReadyToGetGoing", mainFemaleActor, debugtext = "ReadyToGetGoing", extraFacts = "mine")
 		elseif partnerOrgasmCount > femaleRecordedOrgasmCount && Utility.RandomFloat(0.0, 1.0) < ChanceToCommentWhenCloseToOrgasm && !FemaleIsVictim()
-			PlaySound("MyTurnToCum", mainFemaleActor, soundPriority = 1 , debugtext = "MyTurnToCum")
+			PlaySound("MyTurnToCum", mainFemaleActor, soundPriority = 1 , debugtext = "MyTurnToCum", extraFacts = "mine")
 		Elseif Utility.RandomFloat(0.0, 1.0) < ChanceToCommentWhenCloseToOrgasm  && CommentedClosetoOrgasm == false
-			PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmExclamations")
+			PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmExclamations", extraFacts = "mine")
 		else
-			PlaySound("PenetrativeGrunts", mainFemaleActor, soundPriority = 1 , debugtext = "PenetrativeGrunts")
+			PlaySound("PenetrativeGrunts", mainFemaleActor, soundPriority = 1 , debugtext = "PenetrativeGrunts", extraFacts = "mine")
 		endif
 		;-----------------------INTENSE------------------
 	elseif ASLcurrentlyIntense
 		if IsSuckingoffOther()
 			PlaySound("AppreciatePartner", mainFemaleActor, debugtext = "AppreciatePartner")
 		elseIf IshugePP && IsgettingPenetrated() && Utility.RandomFloat(0.0, 1.0) < ChanceToCommentWhenCloseToOrgasm
-			PlaySound("SensitivePleasure", mainFemaleActor, soundPriority = 1 , debugtext = "SensitivePleasure")
+			PlaySound("SensitivePleasure", mainFemaleActor, soundPriority = 1 , debugtext = "SensitivePleasure", extraFacts = "mine")
 
 		elseif IsgettingPenetrated() || IsGettingStimulated()
 
 			If Utility.RandomFloat(0.0, 1.0) < ChanceToCommentWhenCloseToOrgasm && CommentedClosetoOrgasm == false
-				PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmExclamations")
+				PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmExclamations", extraFacts = "mine")
 			Else
-				PlaySound("NearOrgasmNoises", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmNoises")
+				PlaySound("NearOrgasmNoises", mainFemaleActor, soundPriority = 1 , debugtext = "NearOrgasmNoises", extraFacts = "mine")
 			EndIf
 		endif
 	endif
@@ -3373,10 +3391,10 @@ Function ASLPlayFemaleOrgasmHypeVarB()
 	endif
 	If IshugePP && ASLCurrentlyintense || IsGettingDoublePenetrated()
 		;Orgasm Soon Comments Intense
-		PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "Orgasm Soon Comments Intense")
+		PlaySound("NearOrgasmExclamations", mainFemaleActor, soundPriority = 1 , debugtext = "Orgasm Soon Comments Intense", extraFacts = "mine")
 	else
 		;Orgasm Soon Comments
-		PlaySound("ReadyToResume", mainFemaleActor, debugtext = "Orgasm Soon Comments")
+		PlaySound("ReadyToResume", mainFemaleActor, debugtext = "Orgasm Soon Comments", extraFacts = "mine")
 	EndIf
 	CommentedClosetoOrgasm = true
 
@@ -3503,7 +3521,9 @@ function ASLHandlePartnerOrgasmReactionVarB()
 
 endfunction
 
-;HER climax: every reaction line carries "mine"
+;HER climax: every reaction line carries "mine". The blowjob branch stays fact-free:
+;on the oral folders "mine" is her climax cry itself (PlayMouthBusyClimax), which
+;must not come back as an after-orgasm line
 Function ASLHandleFemaleOrgasmReaction()
 	if VoiceVariation == "B"
 		ASLHandleFemaleOrgasmReactionVarB()
