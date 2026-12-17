@@ -240,8 +240,8 @@ A tagged (Variation-D) pack can split a folder by **whose** climax a line is abo
 | His climax is close | `Male Orgasm Soon ...`, `Foreplay Tease Orgasm`, `Penetrated Tell Male to Pull Out`, `Ready To Get Going` | `theirs` |
 | His climax: her reaction | `KneeJerk`, `Insertion Over The Top`, `Male Orgasmed Inside ...`, `Penetrated Comments Victim`, `Amused` | `theirs` |
 | His climax: his own cry and his joke after it | his own pack's `Orgasm`, `JokeAfterOrgasm` | `mine` |
-| Scene end, her send-off after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs` |
-| Scene end, her send-off when somebody came but he did not finish in her (outside, a woman partner) | `After Orgasm Comments` | the climax that started later: `mine` or `theirs`; no line at all if nobody came |
+| Scene end, her orgasm comment after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs` |
+| Scene end, her orgasm comment when somebody came but he did not finish in her (outside, a woman partner) | `After Orgasm Comments` | the climax that started later: `mine` or `theirs`; no line at all if nobody came |
 | Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | the climax of the scene that started later: `mine` if hers, `theirs` if a partner's (a tie is hers), none if nobody came |
 | Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came, else `theirs` if she came |
 
@@ -254,7 +254,7 @@ Which scene-end line she says (layout B, after the chance roll below):
 3. Otherwise somebody came: `After Orgasm Comments`, fact = the climax that started later, a tie is hers.
 4. Otherwise (nobody came): nothing.
 
-The scene-end rows are one send-off per scene, and a chance roll (`voice.chancetocommentonnonintensestage`) decides whether she says it at all; broken and victim scenes take their own row before the cum-location one. The send-off waits while another line of hers is playing (her cry, her reaction to his climax) and is tried again on the next update of the ending stage; a scene that ends first ends without it. The layout-A endings (`AfterOrgasmExclamations`, `UnamusedEnd`, `MadeMeCumSoMuch`, `Amused`) send the same scene-end fact, so an A ending's `Amused` can carry `mine`; the send-off in step 3 is layout B only.
+The scene-end rows are her orgasm comment: one comment at the end of the scene, after the sex is over, at most once per scene, and a chance roll (`voice.chancetocommentonnonintensestage`) decides whether she says it at all; broken and victim scenes take their own row before the cum-location one. The orgasm comment waits while another line of hers is playing (her cry, her reaction to his climax) and is tried again on the next update of the ending stage; a scene that ends first ends without it. The layout-A endings (`AfterOrgasmExclamations`, `UnamusedEnd`, `MadeMeCumSoMuch`, `Amused`) send the same scene-end fact, so an A ending's `Amused` can carry `mine`; the orgasm comment in step 3 is layout B only.
 
 `mine` therefore means four things: her climax close (`Orgasm Soon Comments`), happening (her cry, and the oral folders she comes into with her mouth busy), right after it (`After Orgasm Comments`), and at the scene end that hers was the climax that started last. The first two never share a folder. `Male Orgasmed Inside Mouth` sits in two rows because two different moments reach it: her own climax while her mouth is busy (`mine`), and his climax in her mouth (`theirs`). `Broken Begging` carries no climax fact even though it falls back to `Orgasm Soon Comments`: it is begging while broken, not a climax coming.
 

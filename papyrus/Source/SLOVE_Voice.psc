@@ -833,7 +833,7 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 		SLOVE_Utils.SetOrgasming(MainFemaleActor, true)
 		printdebug("Female orgasm detected (Non-linear).")
 		;counted when her climax starts: the cry below waits for its sound, and a
-		;send-off decided meanwhile (PlayEndingVarB, once per scene) read no climax
+		;orgasm comment decided meanwhile (PlayEndingVarB, once per scene) read no climax
 		;of hers and lost "mine" for the scene
 		RecordFemaleOrgasm()
 
@@ -2069,7 +2069,7 @@ Function PossiblyRemarkOnCumLocationVarB()
 
 	ElseIf femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0
 		;somebody came, he did not finish in her (outside, a woman partner, no cock):
-		;the plain send-off with the scene's climax fact. Untagged After Orgasm
+		;the plain orgasm comment with the scene's climax fact. Untagged After Orgasm
 		;Comments lines must stay neutral (they also play when only he came). Nobody
 		;came, or no orgasm event was heard: silent, as before
 		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", extraFacts = EndingClimaxFacts())
@@ -3165,11 +3165,11 @@ Function PlayEnding()
 	;PlaySound calls above have returned (PlaySound decrements the counter before it
 	;returns), so a non-zero counter is another thread - her climax cry, or her
 	;reaction to his climax, which usually lands right as the scene ends. PlaySound
-	;would drop the send-off behind it (her low-priority lines are skipped while one
+	;would drop the orgasm comment behind it (her low-priority lines are skipped while one
 	;plays) with the once-per-scene latch spent. Return; the next update of this
 	;ending stage tries again (a scene that ends first loses the line, as on main)
 	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
-		printdebug("Send-off waits: she is climaxing or another line of hers is playing")
+		printdebug("Orgasm comment waits: she is climaxing or another line of hers is playing")
 		return
 	endif
 	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
@@ -3212,11 +3212,11 @@ Function PlayEndingVarB()
 	;PlaySound calls above have returned (PlaySound decrements the counter before it
 	;returns), so a non-zero counter is another thread - her climax cry, or her
 	;reaction to his climax, which usually lands right as the scene ends. PlaySound
-	;would drop the send-off behind it (her low-priority lines are skipped while one
+	;would drop the orgasm comment behind it (her low-priority lines are skipped while one
 	;plays) with the once-per-scene latch spent. Return; the next update of this
 	;ending stage tries again (a scene that ends first loses the line, as on main)
 	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
-		printdebug("Send-off waits: she is climaxing or another line of hers is playing")
+		printdebug("Orgasm comment waits: she is climaxing or another line of hers is playing")
 		return
 	endif
 
