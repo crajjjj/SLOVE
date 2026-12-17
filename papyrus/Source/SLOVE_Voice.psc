@@ -2067,11 +2067,13 @@ Function PossiblyRemarkOnCumLocationVarB()
 		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
-	ElseIf femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0
-		;he did not finish in her (outside, a woman partner, no cock) but somebody came:
-		;the plain send-off, with the scene's climax fact. Nobody came, or no orgasm
-		;event was heard: silent, as before
-		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", extraFacts = EndingClimaxFacts())
+	ElseIf (femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0) && SLOVE_Utils.VarBCategory(mainFemaleActor, "", "Ending Comments") == "Ending Comments"
+		;somebody came, he did not finish in her (outside, a woman partner, no cock).
+		;Only a pack that ships the "Ending Comments" folder speaks, with the scene's
+		;climax fact; any other pack stays silent, as before. Deliberately no
+		;category fallback: After Orgasm Comments is her after-HER-climax folder, and
+		;its untagged lines would lie when only he came
+		PlaySound("Ending Comments", mainFemaleActor, soundPriority = 1, debugtext = "Ending Comments", extraFacts = EndingClimaxFacts())
 
 	EndIf
 EndFunction
@@ -3160,12 +3162,15 @@ Function PlayEnding()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
-	;another line of hers is playing on another thread - her climax cry, or her
+	;she is climaxing, or another line of hers is playing: this thread's own
+	;PlaySound calls above have returned (PlaySound decrements the counter before it
+	;returns), so a non-zero counter is another thread - her climax cry, or her
 	;reaction to his climax, which usually lands right as the scene ends. PlaySound
 	;would drop the send-off behind it (her low-priority lines are skipped while one
 	;plays) with the once-per-scene latch spent. Return; the next update of this
 	;ending stage tries again (a scene that ends first loses the line, as on main)
 	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
+		printdebug("Send-off waits: she is climaxing or another line of hers is playing")
 		return
 	endif
 	PlaySound("AfterOrgasmExclamations", mainFemaleActor,debugtext = "AfterOrgasmExclamations", extraFacts = EndingClimaxFacts())
@@ -3204,12 +3209,15 @@ Function PlayEndingVarB()
 	endif
 
 	Utility.Wait(Utility.RandomFloat(1.0, 2.0))
-	;another line of hers is playing on another thread - her climax cry, or her
+	;she is climaxing, or another line of hers is playing: this thread's own
+	;PlaySound calls above have returned (PlaySound decrements the counter before it
+	;returns), so a non-zero counter is another thread - her climax cry, or her
 	;reaction to his climax, which usually lands right as the scene ends. PlaySound
 	;would drop the send-off behind it (her low-priority lines are skipped while one
 	;plays) with the once-per-scene latch spent. Return; the next update of this
 	;ending stage tries again (a scene that ends first loses the line, as on main)
 	if SLOVE_Utils.IsOrgasming(mainFemaleActor) || currentlyPlayingSoundCount > 0
+		printdebug("Send-off waits: she is climaxing or another line of hers is playing")
 		return
 	endif
 
@@ -4377,7 +4385,7 @@ Function ChangePCExpressions(String debugtext = "")
 		ChangeHentaiExpression("intensepenetrationcomments")
 	elseif debugtext == "Amused" || debugtext == "Penetrating Comments" || debugtext == "Foreplay Tease Orgasm" ||  debugtext == "Male Orgasmed Inside Femdom"
 		ChangeHentaiExpression("Amused")
-	elseif debugtext == "Ending Orgasmed Inside Pussy" || debugtext == "Ending Orgasmed Inside Mouth" || debugtext == "After Orgasm Comments" || debugtext == "Ending Orgasmed Inside Ass"
+	elseif debugtext == "Ending Orgasmed Inside Pussy" || debugtext == "Ending Orgasmed Inside Mouth" || debugtext == "After Orgasm Comments" || debugtext == "Ending Orgasmed Inside Ass" || debugtext == "Ending Comments"
 		ChangeHentaiExpression("Ending")
 	elseif debugtext == "PenetrativeCommentsIntense" || debugtext == "AskForPacingBreak" || debugtext == "TeaseAggressivePartner" || debugtext == "IntenseAnal" || debugtext == "Intense Transition Comments"
 		ChangeHentaiExpression("intensepenetrationcomments")
