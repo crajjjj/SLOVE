@@ -622,10 +622,14 @@ Actor Function LastOrgasmedPartner()
 	return mainMaleActor
 EndFunction
 
-;climax facts for HER scene-end send-off: whose climaxes the scene had, both when both
-;came (facts are a set, so a mine pool and a theirs pool both qualify). Counted, not
-;read off lastPartnerOrgasmActor: that one is set for a voiced male only, and a
-;creature's or a woman's climax counts here too (RecordPartnerOrgasm)
+;climax facts for every scene-end line SHE says: what happened at some point in this
+;scene, as far as SLO VE heard it (SexLabOrgasmSeparate only - no event, no fact; a
+;missing fact falls to the untagged lines, a guessed one would make a line lie).
+;Both when both came: facts are a set, so a mine pool and a theirs pool both qualify.
+;Counted, not read off lastPartnerOrgasmActor: that one is set for a voiced male
+;only, and a creature's or a woman's climax counts here too (RecordPartnerOrgasm).
+;A cum location is only recorded inside RecordPartnerOrgasm, so the Ending
+;Orgasmed Inside remarks always get "theirs" from this
 String Function EndingClimaxFacts()
 	String f = ""
 	if femaleRecordedOrgasmCount > 0
@@ -638,12 +642,16 @@ String Function EndingClimaxFacts()
 EndFunction
 
 ;his post-nut line at the scene end is said in his voice, facts from his side:
-;"mine" only when the speaker is the partner who actually came
+;"mine" only when the speaker is the partner who actually came, "theirs" when she did
 String Function HisEndingClimaxFacts()
+	String f = ""
 	if lastPartnerOrgasmActor != None
-		return "mine"
+		f = "mine"
 	endif
-	return ""
+	if femaleRecordedOrgasmCount > 0
+		f += " theirs"
+	endif
+	return f
 EndFunction
 
 Function RegisterForTheEventsWeNeed()
@@ -825,6 +833,10 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 
 		SLOVE_Utils.SetOrgasming(MainFemaleActor, true)
 		printdebug("Female orgasm detected (Non-linear).")
+		;counted when her climax starts: the cry below waits for its sound, and a
+		;send-off decided meanwhile (PlayEndingVarB, once per scene) read no climax
+		;of hers and lost "mine" for the scene
+		RecordFemaleOrgasm()
 
 		ASLAddOrgasmSSquirt()
 		printdebug("Added orgasm squirt effect.")
@@ -861,8 +873,6 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 		;by leaving the orgasm disabled with no release path (see OnEffectStart)
 
 		CommentedClosetoOrgasm = false
-		printdebug("Recording female orgasm in stats.")
-		RecordFemaleOrgasm()
 		ASLRemoveOrgasmSSquirt()
 		printdebug("Removed orgasm squirt effect.")
 
@@ -2037,17 +2047,17 @@ Function PossiblyRemarkOnCumLocationVarB()
 	;on since, so the direction is stated by the remark itself rather than re-derived
 	If locationOfLastPartnerOrgasm == 1
 		;Ending Orgasmed Inside Mouth
-		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", extraFacts = "theirs", actDir = "giv", actPlace = "oral")
+		PlaySound("CameInMouth", mainFemaleActor, debugtext = "Ending Orgasmed Inside Mouth", extraFacts = EndingClimaxFacts(), actDir = "giv", actPlace = "oral")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 2
 		;Ending Orgasmed Inside Pussy
-		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", extraFacts = "theirs", actDir = "rcv", actPlace = "vaginal")
+		PlaySound("CameInPussy", mainFemaleActor, debugtext = "Ending Orgasmed Inside Pussy", extraFacts = EndingClimaxFacts(), actDir = "rcv", actPlace = "vaginal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	ElseIf locationOfLastPartnerOrgasm == 3
 		;Ending Orgasmed Inside Ass
-		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
+		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = EndingClimaxFacts(), actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
 	EndIf

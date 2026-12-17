@@ -240,11 +240,18 @@ A tagged (Variation-D) pack can split a folder by **whose** climax a line is abo
 | His climax is close | `Male Orgasm Soon ...`, `Foreplay Tease Orgasm`, `Penetrated Tell Male to Pull Out`, `Ready To Get Going` | `theirs` |
 | His climax: her reaction | `KneeJerk`, `Insertion Over The Top`, `Male Orgasmed Inside ...`, `Penetrated Comments Victim`, `Amused` | `theirs` |
 | His climax: his own cry and his joke after it | his own pack's `Orgasm`, `JokeAfterOrgasm` | `mine` |
-| Scene end, her send-off | `Ending Orgasmed Inside ...` | `theirs` |
-| Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | `mine` if she came in the scene, `theirs` if a partner did (creatures and women count), both if both did, none if neither |
-| Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came |
+| Scene end, her send-off after he came in her | `Ending Orgasmed Inside ...` (fall to `After Orgasm Comments`) | `theirs`, plus `mine` if she came in the scene |
+| Scene end, broken or victim | `Ending Broken`, `Ending Victim Comments` (both fall to `After Orgasm Comments`) | `mine` if she came in the scene, `theirs` if a partner did, both if both did, none if neither |
+| Scene end, his post-nut remark | his own pack's `PostNutRemark`, `TeaseAggressivePartner` | `mine` if he came, `theirs` if she came |
 
 `mine` therefore means two things on the oral folders and on `After Orgasm Comments`: her climax happening, and her reaction to it. The two never share a folder, so a pack can use one tag for both. `Broken Begging` carries no climax fact even though it falls back to `Orgasm Soon Comments`: it is begging while broken, not a climax coming.
+
+Writing lines for these pools:
+
+- **At the scene end the facts mean "during this scene", not "just now".** She may have come on the first stage. Write scene-end `mine` / `theirs` lines so they are true at any point after the climax.
+- **`theirs` means a partner came: any partner.** A creature, a woman, another man in a group scene. A line in a `theirs` pool must not mention cum or filling, and must not single out one man ("you came so fast"). Only the `Ending Orgasmed Inside ...` folders know where it landed.
+- **No climax fact means SLO VE heard no orgasm, not that nobody came.** The facts come only from SexLab's per-actor orgasm event: classic SexLab with *Separate Orgasms* off sends none, and SexLab P+ with the Legacy climax type sends it only after the scene ended. There, scene-end requests carry neither fact and play the untagged lines.
+- **Keep the untagged lines of `After Orgasm Comments` neutral.** The scene end falls back to that folder even when nobody came, and an untagged line is always a candidate. A line about her own climax belongs in the `mine` pool.
 
 The `_TEMPLATE Voicepack` (Variation-B by default) in the *SLOVE Packs* set ships this full folder tree empty, ready to fill.
 
