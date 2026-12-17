@@ -249,9 +249,11 @@ A tagged (Variation-D) pack can split a folder by **whose** climax a line is abo
 Writing lines for these pools:
 
 - **At the scene end the facts mean "during this scene", not "just now".** She may have come on the first stage. Write scene-end `mine` / `theirs` lines so they are true at any point after the climax.
-- **`theirs` means a partner came: any partner.** A creature, a woman, another man in a group scene. A line in a `theirs` pool must not mention cum or filling, and must not single out one man ("you came so fast"). Only the `Ending Orgasmed Inside ...` folders know where it landed.
+- **This includes the `mine` pool of `After Orgasm Comments`.** Every `Ending ...` folder falls back to it, so its `mine` lines are heard right after her climax and at the scene end: no "just now" wording there.
+- **On her scene-end lines, `theirs` means a partner came: any partner.** A creature, a woman, another man in a group scene. Such a line must not mention cum or filling, and must not single out one man ("you came so fast"); only the `Ending Orgasmed Inside ...` folders know where it landed. The partner tag sent with it (`man`, `creature canine`, ...) names the main partner, not necessarily the one who came. Mid-scene, her `theirs` lines answer the climax that just happened, and on his lines `theirs` means she came.
 - **No climax fact means SLO VE heard no orgasm, not that nobody came.** The facts come only from SexLab's per-actor orgasm event: classic SexLab with *Separate Orgasms* off sends none, and SexLab P+ with the Legacy climax type sends it only after the scene ended. There, scene-end requests carry neither fact and play the untagged lines.
 - **Keep the untagged lines of `After Orgasm Comments` neutral.** The scene end falls back to that folder even when nobody came, and an untagged line is always a candidate. A line about her own climax belongs in the `mine` pool.
+- **Male packs: keep the untagged lines of `PostNutRemark` and `TeaseAggressivePartner` neutral.** When no voiced man came, the main partner still says them. A line about his own climax belongs in the `mine` pool.
 
 The `_TEMPLATE Voicepack` (Variation-B by default) in the *SLOVE Packs* set ships this full folder tree empty, ready to fill.
 

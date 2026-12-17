@@ -873,6 +873,10 @@ Event OnActorOrgasm(Form actorRef, Int thread)
 		;by leaving the orgasm disabled with no release path (see OnEffectStart)
 
 		CommentedClosetoOrgasm = false
+		;stamped again now the cry is over: the 8 s "close again" guard counts from
+		;the cry's end. The stamp at its start (RecordFemaleOrgasm above) covers an
+		;update that was already running when the cry began
+		timeOfLastRecordedFemaleOrgasm = MasterScript.GetTimeTotal()
 		ASLRemoveOrgasmSSquirt()
 		printdebug("Removed orgasm squirt effect.")
 
@@ -1168,6 +1172,7 @@ Function RecordPartnerOrgasm(Actor a_orgasmer)
 
 EndFunction
 
+;called when her climax starts; OnActorOrgasm stamps the time again after her cry
 Function RecordFemaleOrgasm()
 	femaleRecordedOrgasmCount += 1
 	timeOfLastRecordedFemaleOrgasm = MasterScript.GetTimeTotal()
