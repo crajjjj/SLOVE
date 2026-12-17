@@ -104,10 +104,11 @@ this log. Without slsbPatcher the file does nothing on P+.
 
 Data only: no plugin, no scripts, nothing in a save.
 
-Replaces these SLATE logs (remove them): Hentairim tags.json, Updated
-Hentairim Tags, Hentairim Supplement Tags and SLO VE SLATE Tags 1.0/1.1.
-Keep other SLATE logs, such as OsmelMC and Nymra, and PPA's tag files
-(SKSE\Plugins\ppa-animation-tagging): those are a different system.
+Replaces these SLATE logs (remove them): Hentairim tags.json, Hentairim
+tags billyy petite.json, Updated Hentairim Tags, Hentairim Supplement Tags
+and SLO VE SLATE Tags 1.0/1.1. Keep other SLATE logs, such as OsmelMC and
+Nymra, and PPA's tag files (SKSE\Plugins\ppa-animation-tagging): those are
+a different system.
 
 Tag data by ShimizuModding (the Hentairim tag database) and Bigglsby (Updated
 Hentairim Tags), merged into one log by BabyImpala.

@@ -189,7 +189,7 @@ Float Property PPAMouthHoldSeconds = 3.0 AutoReadOnly
 ;these instead of calling the bridge natives on every check
 int PassPPACtx = 0
 float PassPPADepth = 0.0
-int PassPPASites = 0 ;every partner's site, 1 << site (bit 2 = a partner at the mouth)
+int PassPPASites = 0 ;every partner's site, 1 << site (value 2, bit 1 = a partner at the mouth)
 ;intense flag cached at full-pass time so the 0.55s breathing tick doesn't
 ;re-derive it with StringUtil calls
 bool BreathIntense = false
