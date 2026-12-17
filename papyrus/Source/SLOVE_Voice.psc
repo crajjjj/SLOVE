@@ -2067,13 +2067,12 @@ Function PossiblyRemarkOnCumLocationVarB()
 		PlaySound("CameInAss", mainFemaleActor, debugtext = "Ending Orgasmed Inside Ass", extraFacts = "theirs", actDir = "rcv", actPlace = "anal")
 		Utility.Wait(Utility.RandomFloat(0.75, 1.75))
 
-	ElseIf (femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0) && SLOVE_Utils.VarBCategory(mainFemaleActor, "", "Ending Comments") == "Ending Comments"
-		;somebody came, he did not finish in her (outside, a woman partner, no cock).
-		;Only a pack that ships the "Ending Comments" folder speaks, with the scene's
-		;climax fact; any other pack stays silent, as before. Deliberately no
-		;category fallback: After Orgasm Comments is her after-HER-climax folder, and
-		;its untagged lines would lie when only he came
-		PlaySound("Ending Comments", mainFemaleActor, soundPriority = 1, debugtext = "Ending Comments", extraFacts = EndingClimaxFacts())
+	ElseIf femaleRecordedOrgasmCount > 0 || partnerOrgasmCount > 0
+		;somebody came, he did not finish in her (outside, a woman partner, no cock):
+		;the plain send-off with the scene's climax fact. Untagged After Orgasm
+		;Comments lines must stay neutral (they also play when only he came). Nobody
+		;came, or no orgasm event was heard: silent, as before
+		PlaySound("AfterOrgasmRemarks", mainFemaleActor, soundPriority = 1, debugtext = "After Orgasm Comments", extraFacts = EndingClimaxFacts())
 
 	EndIf
 EndFunction
@@ -4385,7 +4384,7 @@ Function ChangePCExpressions(String debugtext = "")
 		ChangeHentaiExpression("intensepenetrationcomments")
 	elseif debugtext == "Amused" || debugtext == "Penetrating Comments" || debugtext == "Foreplay Tease Orgasm" ||  debugtext == "Male Orgasmed Inside Femdom"
 		ChangeHentaiExpression("Amused")
-	elseif debugtext == "Ending Orgasmed Inside Pussy" || debugtext == "Ending Orgasmed Inside Mouth" || debugtext == "After Orgasm Comments" || debugtext == "Ending Orgasmed Inside Ass" || debugtext == "Ending Comments"
+	elseif debugtext == "Ending Orgasmed Inside Pussy" || debugtext == "Ending Orgasmed Inside Mouth" || debugtext == "After Orgasm Comments" || debugtext == "Ending Orgasmed Inside Ass"
 		ChangeHentaiExpression("Ending")
 	elseif debugtext == "PenetrativeCommentsIntense" || debugtext == "AskForPacingBreak" || debugtext == "TeaseAggressivePartner" || debugtext == "IntenseAnal" || debugtext == "Intense Transition Comments"
 		ChangeHentaiExpression("intensepenetrationcomments")
