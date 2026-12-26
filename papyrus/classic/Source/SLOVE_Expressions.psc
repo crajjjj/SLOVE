@@ -123,10 +123,11 @@ Event OnSLSAhegaoStateChange(string eventName, string argString, float argNum, f
 EndEvent
 
 Function ApplyFaceMouthOwnership(bool faceOwnsMouth)
-	;while the orgasm / huge-partner ahegao face owns the open mouth, mark this
-	;actor so PlaySound plays voice lines with blockLipSync=true - a line can't
-	;then move the jaw over the climax face. Cleared when the face ends. No-op
-	;while the state hasn't changed. The Director ORs this with its own SLS flag.
+	;while a face holds the mouth (the orgasm face, a tongue, an MFEE ahegao: the
+	;caller decides), mark this actor so PlaySound plays voice lines with
+	;blockLipSync=true - a line can't then move the jaw under that face. Cleared
+	;when it ends. No-op while the state hasn't changed. The Director ORs this
+	;with its own SLS flag.
 	if faceOwnsMouth == LipSyncBlockedForFace
 		return
 	endif
