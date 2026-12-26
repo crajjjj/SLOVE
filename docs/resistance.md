@@ -82,6 +82,8 @@ Any other mod can show the same number: [willpower between scenes](authors/integ
 
 Set `enablebrokenstatus = 0` to keep the broken *face* but not the broken *voice*.
 
+The broken face is eyes and brows only, so a broken actor's mouth still follows her lines. It stops following them while a tongue is out, or while MFEE's ahegao (`expressions.enableahegao`) is painted over the face.
+
 The two gameplay effects are **P+ variant only** (the classic/SLSO build keeps voice and face effects only) and engage both when the break happens mid-scene and when an actor enters a scene already broken. Details of the key block:
 
 - It flips the SexLab P+ MCM settings *"Enable Enjoyment Game"* and *"game required on high enjoyment"* off for the duration — the second one must fall with the keys, or a broken player would stall at 80 enjoyment with no working key to climb further; broken, she cruises past 80 to orgasm on passive growth alone.

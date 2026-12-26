@@ -481,10 +481,16 @@ Bool Function FullExpressionPass()
 	;drive it then)
 	bool brokenface = (enableahegao == 1 && ishugepp && IsgettingPenetrated() && MeasuredPenetrationActive()) || (IsBroken() && (PenisActionlabel != "LDI" || Penetrationlabel != "LDI" || StimulationLabel != "LDI" || OralLabel != "LDI"))
 
-	;the orgasm / huge-partner ahegao face owns the open mouth this pass - hand it
-	;the jaw by blocking lipsync (else a playing line lipsyncs over the climax
-	;face). Released automatically once neither is active any more.
-	ApplyFaceMouthOwnership(IsOrgasming || brokenface || MFEEAddAhegao || MFEEAddTongue || tonguearmorworn)
+	;who holds the mouth this pass, so that voice lines play without lipsync (else a
+	;playing line lipsyncs over the held mouth). Released once none of them is active.
+	;The broken / huge-partner face is NOT one of them on its own: its preset
+	;(brokenmodifieroverride) is eyes and brows, no phonemes, so the mouth is the
+	;ordinary phase mouth and a line may move it. Blocking on brokenface alone left a
+	;broken actor talking with a still mouth for the whole break, hours of game time.
+	;It holds the mouth only where MFEE's ahegao goes on top (painted below under this
+	;same test): that expression carries its own tongue, which a moving jaw clips
+	bool ahegaomouth = enableahegao == 1 && brokenface && HasMFEEVanillaRace && !tonguearmorworn
+	ApplyFaceMouthOwnership(IsOrgasming || ahegaomouth || MFEEAddAhegao || MFEEAddTongue || tonguearmorworn)
 
 	float[] result = BuildTickPreset(GetCachedPhase(Phase), varPct, mouthblowjob, brokenface)
 
@@ -517,7 +523,7 @@ Bool Function FullExpressionPass()
 		;it every pass, fighting that mod); it keeps our tongue off instead
 		;(ForeignMFEETongue). Ours found below 100 (a load: MFEE saves no morph; facefix)
 		;is painted again while the face calls for it
-		if enableahegao == 1 && brokenface && HasMFEEVanillaRace && !EquippedTongue()
+		if ahegaomouth
 			int ahegaoval = MuFacialExpressionExtended.GetExpressionValueByNumber(actorref,0,0)
 			if ahegaoval != 100 && (PaintedVanillaAhegao || (ahegaoval == 0 && MuFacialExpressionExtended.GetExpressionValueByNumber(actorref,0,1) == 0))
 				MuFacialExpressionExtended.SetExpressionByNumber(actorref,0,0,100) ;ahegao 1

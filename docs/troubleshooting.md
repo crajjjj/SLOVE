@@ -176,7 +176,7 @@ route reads `Play 'breathing' actor=... slot=M4 ... -> ...\Orgasm\02.wav` in
 - **Mfg Fix NG** is a hard requirement for every face write.
 - The category may be in `[lipsync] block_categories` — `Orgasm` and the two blowjob-action categories deliberately don't move the mouth.
 - A **gagged** actor has lipsync suppressed by design (the device owns the mouth).
-- While the **climax/ahegao face owns the mouth**, lines play without lipsync so they can't fight the expression.
+- While the **climax face, an MFEE ahegao or a tongue holds the mouth**, lines play without lipsync so they can't fight the expression. The broken face on its own (eyes and brows) does not: a broken actor's mouth follows her lines.
 - SexLab Survival's ahegao takes the mouth over while it's active.
 - **Authored `.lip` files look like plain loudness lipsync in a scene** but right with
   `autest lipref` outside one: SLO VE's face writes leave Mfg Fix NG's per-actor slide
