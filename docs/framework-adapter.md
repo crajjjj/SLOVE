@@ -74,7 +74,8 @@ through the Director so consumers stay firewall-clean): `GetResistance(a)`,
 `SLOVE_Voice.ASLIsBroken()` and `SLOVE_Expressions.IsBroken()`.
 
 Known leaks (documented, acceptable): `SLOVE_Hentairim_Tags` reads the scene's
-tags (`SexlabRegistry.GetSceneTags` / `GetSceneAnnotations`, and `IsSceneTag`
+tags (`SexlabRegistry.GetSceneTags` / `GetSceneAnnotations`, the latter only on
+P+ up to 2.19.0, and `IsSceneTag`
 in the uncalled `GetLabel`); its classifier in `SLOVE.dll` is scheme-specific
 but framework-free, so an OStim backend reuses it only if it keeps the scheme; `GetLegacyStageNum` uses
 `SexlabRegistry.GetAllStages` (director-internal). Pragmatic port leaks:

@@ -98,12 +98,13 @@ String Function ClassifyOne(String[] asTags, String[] asMoreTags, Int aiStage, I
 String[] Function ClassifyPosition(String[] asTags, String[] asMoreTags, Int aiStage, Int aiPosition, Bool abASLFallback) native global
 
 ;IsSceneTag sees a scene's tag list AND the annotations a player added in P+'s
-;scene editor; GetSceneTags leaves the annotations out, so both lists go over.
+;scene editor; up to P+ 2.19.0 GetSceneTags leaves the annotations out, so both
+;lists go over (SceneAnnotations, below).
 ;Without SLOVE.dll (the Director says so at load) every native answers None: the
 ;helpers then answer lead-in, as a scene without any tag database does, so no
 ;`!= "LDI"` check anywhere takes its branch on nothing.
 String Function LabelOf(string anim, int stage, int pos, int kind) Global
-	string label = ClassifyOne(SexLabRegistry.GetSceneTags(anim), SexLabRegistry.GetSceneAnnotations(anim), stage, pos, kind, false)
+	string label = ClassifyOne(SexLabRegistry.GetSceneTags(anim), SceneAnnotations(anim), stage, pos, kind, false)
 	if label == "" && kind < 5
 		return "LDI"
 	endif
@@ -116,7 +117,7 @@ String[] Function LabelsOf(string anim, int stage, actor[] actorlist, int kind) 
 	if actorlist
 		n = actorlist.length
 	endif
-	string[] labels = ClassifyStage(SexLabRegistry.GetSceneTags(anim), SexLabRegistry.GetSceneAnnotations(anim), stage, n, kind, false)
+	string[] labels = ClassifyStage(SexLabRegistry.GetSceneTags(anim), SceneAnnotations(anim), stage, n, kind, false)
 	if !labels && n > 0
 		return PapyrusUtil.StringArray(n, "LDI")
 	endif
@@ -127,11 +128,24 @@ EndFunction
 ;[3] penetration [4] ending, from one tag read: what the per-actor effects ask
 ;for on every update. Always 5 entries.
 String[] Function GetPositionLabels(string anim, int stage, int pos) Global
-	string[] labels = ClassifyPosition(SexLabRegistry.GetSceneTags(anim), SexLabRegistry.GetSceneAnnotations(anim), stage, pos, false)
+	string[] labels = ClassifyPosition(SexLabRegistry.GetSceneTags(anim), SceneAnnotations(anim), stage, pos, false)
 	if !labels || labels.length != 5
 		return PapyrusUtil.StringArray(5, "LDI")
 	endif
 	return labels
+EndFunction
+
+;The scene's editor annotations, where the installed P+ keeps them apart from the
+;tags (up to 2.19.0). Later builds made them ordinary tags and dropped the
+;function: calling it there logs an error per label read, so it is asked for
+;only where it exists (SLOVE_Utils.HasSceneAnnotations). None otherwise, which
+;the classifier takes as an empty list.
+String[] Function SceneAnnotations(string anim) Global
+	if SLOVE_Utils.HasSceneAnnotations()
+		return SexLabRegistry.GetSceneAnnotations(anim)
+	endif
+	String[] nothing
+	return nothing
 EndFunction
 
 ;GetLabel (above, uncalled) still asks IsSceneTag one code at a time

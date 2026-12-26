@@ -83,6 +83,19 @@ Bool Function HasInteractionAPI() Global
 	return SKSE.GetPluginVersion("SexLabUtil") >= 0x02130000
 EndFunction
 
+;The installed SexLab P+ keeps a scene's editor annotations apart from its tags,
+;behind SexLabRegistry.GetSceneAnnotations: every version up to 2.19.0. The
+;registry refactor after 2.19.0 made them ordinary tags, which GetSceneTags
+;returns, and dropped that function, so there a call to it logs "static function
+;not found" on every label read. Builds with the refactor report 2.19.1
+;(0x02130010) or newer, 2.19.1-dev.6 being the first. Not told apart: the one
+;build before it (2.19.0-dev.5) has the refactor but still reports 2.19.0, and
+;keeps logging until it is updated.
+Bool Function HasSceneAnnotations() Global
+	int v = SKSE.GetPluginVersion("SexLabUtil")
+	return v != -1 && v <= 0x02130000
+EndFunction
+
 ;A SLOVE.dll with the natives is loaded. Since 0.7.10 the scripts need it on
 ;every scene (the label engine and the PPA readings are its natives); without
 ;it labels read lead-in, PPA reads nothing and the log fills with unbound-native

@@ -60,7 +60,8 @@ baseline (as of 2026-07): in `SLOVE_Voice` / `SLOVE_Expressions` / `SLOVE_SFX`
 only the CK-filled `SexLabFramework Property SexLab`, the
 `SexLabThread CurrentThread` variable, and the duplicated legacy-stage helper
 (`SexlabRegistry.GetAllStages` / `StageExists`); in `SLOVE_Hentairim_Tags`
-the documented leaks (the tag reads in `LabelOf` / `LabelsOf`, `HasASLTag`,
+the documented leaks (the tag reads in `LabelOf` / `LabelsOf` /
+`GetPositionLabels` / `SceneAnnotations`, `HasASLTag`,
 `GetLegacyStageNum`). **Any hit not on
 this list = firewall breach** — a new OStim-blocking dependency; see
 `docs/framework-adapter.md`. (Note: CLAUDE.md states the rule more strictly
