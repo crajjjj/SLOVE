@@ -2,6 +2,7 @@
 
 #include "PPA.h"
 #include "Strip.h"
+#include "core/I18n.h"
 #include "core/Labels.h"
 
 namespace Papyrus
@@ -11,6 +12,7 @@ namespace Papyrus
 		constexpr auto kPPAScript = "SLOVE_PPA"sv;
 		constexpr auto kTagsScript = "SLOVE_Hentairim_Tags"sv;
 		constexpr auto kStripScript = "SLOVE_Strip"sv;
+		constexpr auto kUtilsScript = "SLOVE_Utils"sv;
 
 		// Natives below never throw into the VM: what can fail (an unknown actor,
 		// no PPA) answers "nothing measured", and std::bad_alloc is the only
@@ -152,6 +154,30 @@ namespace Papyrus
 			return Core::Labels::Label(set, KindOf(a_kind), a_stage, a_position, a_aslFallback).c_str();
 		}
 
+		// ---------- SLOVE_Utils ----------
+
+		// The scripts' player-visible notifications go through these two, so a
+		// notification follows the menu's language choice. A key with no translation
+		// comes back as the English sentence; a missing native is guarded on the
+		// Papyrus side by SLOVE_Utils.HasLocalization.
+		RE::BSFixedString Tr(RE::StaticFunctionTag*, RE::BSFixedString a_key)
+		{
+			try {
+				return Core::I18n::Tr(a_key.c_str());
+			} catch (...) {
+				return a_key;
+			}
+		}
+
+		RE::BSFixedString TrInt(RE::StaticFunctionTag*, RE::BSFixedString a_key, std::int32_t a_value)
+		{
+			try {
+				return Core::I18n::FmtTr(a_key.c_str(), a_value).c_str();
+			} catch (...) {
+				return a_key;
+			}
+		}
+
 		// ---------- SLOVE_Strip ----------
 
 		// The armors akActor wears that lie on aiZones (Core::Strip::Zone bits).
@@ -201,6 +227,9 @@ namespace Papyrus
 		a_vm->RegisterFunction("WatchThrusts"sv, kPPAScript, WatchThrusts, true);
 		a_vm->RegisterFunction("UnwatchThrusts"sv, kPPAScript, UnwatchThrusts, true);
 
+		a_vm->RegisterFunction("TrNative"sv, kUtilsScript, Tr, true);
+		a_vm->RegisterFunction("TrIntNative"sv, kUtilsScript, TrInt, true);
+
 		a_vm->RegisterFunction("ClassifyStage"sv, kTagsScript, ClassifyStage, true);
 		a_vm->RegisterFunction("ClassifyOne"sv, kTagsScript, ClassifyOne, true);
 		a_vm->RegisterFunction("ClassifyPosition"sv, kTagsScript, ClassifyPosition, true);
@@ -209,7 +238,7 @@ namespace Papyrus
 		a_vm->RegisterFunction("FindBlocking"sv, kStripScript, FindBlocking, false);
 		a_vm->RegisterFunction("DescribeWorn"sv, kStripScript, DescribeWorn, false);
 
-		logger::info("Papyrus natives registered ({}, {}, {})", kPPAScript, kTagsScript, kStripScript);
+		logger::info("Papyrus natives registered ({}, {}, {}, {})", kPPAScript, kTagsScript, kStripScript, kUtilsScript);
 		return true;
 	}
 }

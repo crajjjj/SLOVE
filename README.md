@@ -74,6 +74,10 @@ Full reference: <https://crajjjj.github.io/SLOVE/config/>
 - `SKSE\Plugins\AudioUtil\config\SLOVE_voices.toml` — voice slots, actor→slot
   routing, and SFX (AudioUtil preset content). `AudioUtil.toml` alongside it
   holds only the engine globals. Live reload via `au reload`.
+- `SKSE\Plugins\SLOVE\lang\<code>.json` — menu translations. English is built
+  in; `template.json` lists every key for translators, and the in-game menu's
+  **Language** page picks one. The scripts' player notifications follow the same
+  choice. See [the menu guide](docs/config/menu.md#language).
 - `SKSE\Plugins\StorageUtilData\SLOVE\*.json`: expression preset data, the
   `ResistanceRaceBase` / `ResistanceRacePCModifier` willpower race tables, and
   `ArmorSwapping.json`, the list behind the optional armor swap

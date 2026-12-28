@@ -5,6 +5,7 @@
 //   SLOVE_PPA             the Accurate Penetration readings and the thrust watch (PPA.h)
 //   SLOVE_Hentairim_Tags  the label engine's classifier (core/Labels.h)
 //   SLOVE_Strip           procedural stripping: which worn armors lie on a body zone (Strip.h)
+//   SLOVE_Utils           the scripts' player-visible notifications, in the menu's language (core/I18n.h)
 // A native's signature never changes once released: the VM rejects a call whose
 // argument count differs, and every compiled script would break. A new option
 // is a new native.

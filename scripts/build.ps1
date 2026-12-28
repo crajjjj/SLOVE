@@ -8,7 +8,8 @@
 #
 # Every run starts with scripts\check-config.ps1 (settings in step across the
 # scripts, SLOVE.toml, the menu schema and the docs), which also writes the
-# generated SLOVE.defaults.toml.
+# generated SLOVE.defaults.toml, then checks the menu translation template when
+# python is on PATH (it fails rather than let the template drift silently).
 #
 # The full build also compiles skse\ (SLOVE.dll: the natives the scripts call
 # and the in-game settings menu; xmake 3.0+, VS 2022, the CommonLibSSE-NG
@@ -296,6 +297,9 @@ function Build-Fomod {
     $core = Join-Path $stage 'Core'
     New-Item -ItemType Directory -Force $core | Out-Null
     Copy-Item (Join-Path $root 'dist\*') $core -Recurse -Force
+    # Core ships template.json and the translator guide only. Actual translations
+    # live outside the release (Data\SKSE\Plugins\SLOVE\lang or a separate
+    # translation mod), so a release never carries a language file.
     # never ship stray backups
     Get-ChildItem $core -Recurse -Filter '*.bak-*' -ErrorAction SilentlyContinue | Remove-Item -Force
 
@@ -428,8 +432,15 @@ function Build-Fomod {
     # its schema, and the generated defaults. Checked on the staging tree, before
     # an archive exists that could be uploaded without them.
     $plugins = Join-Path $core 'SKSE\Plugins'
-    foreach ($f in @('SLOVE.dll', 'SLOVE\SLOVE.toml', 'SLOVE\SLOVE_Menu.toml', 'SLOVE\SLOVE.defaults.toml')) {
+    foreach ($f in @('SLOVE.dll', 'SLOVE\SLOVE.toml', 'SLOVE\SLOVE_Menu.toml', 'SLOVE\SLOVE.defaults.toml', 'SLOVE\configs.json', 'SLOVE\lang\template.json', 'SLOVE\lang\How To Translate.txt')) {
         if (-not (Test-Path (Join-Path $plugins $f))) { throw "release check FAILED: Core\SKSE\Plugins\$f is missing" }
+    }
+    # A translator's test file left in dist\...\lang would otherwise be staged
+    # silently. SLO VE ships the template and the guide only; fail the release.
+    $strayLanguages = @(Get-ChildItem (Join-Path $plugins 'SLOVE\lang') -File -Filter '*.json' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne 'template.json' })
+    if ($strayLanguages.Count) {
+        throw "release check FAILED: translation file(s) in Core\SKSE\Plugins\SLOVE\lang: $($strayLanguages.Name -join ', ') - SLO VE ships only template.json"
     }
     Assert-PluginDll (Join-Path $plugins 'SLOVE.dll')
     $pdbs = @(Get-ChildItem $stage -Recurse -Filter '*.pdb')
@@ -445,6 +456,20 @@ function Build-Fomod {
 }
 
 & (Join-Path $PSScriptRoot 'check-config.ps1') -WriteDefaults
+
+# The menu's English keys are generated into template.json. A UI text change
+# that is not followed by --write-template would leave translators a stale
+# list; catch it on every build, not only when a FOMOD is packaged. Python is
+# optional like the tongue checks: without it the check is skipped with a
+# warning, and Build-Fomod refuses to stage a translation file in Core.
+$i18nPython = Get-Command python -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($i18nPython) {
+    & $i18nPython.Source (Join-Path $root 'tools\i18n_sync.py') --check
+    if ($LASTEXITCODE -ne 0) { throw 'the menu translation template is stale - run tools\i18n_sync.py --write-template' }
+} else {
+    Write-Warning 'python not found - skipped the menu translation template check'
+}
+
 if ($Variant -eq 'Both' -and -not $NoPlugin) {
     Build-Plugin
 } else {

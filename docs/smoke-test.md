@@ -158,6 +158,31 @@ in game. It fails when:
 AudioUtil's means: copy AudioUtil's over the one in `skse\src\core` again
 (never edit the copy) and rerun the build, which reruns `core-tests`.
 
+## 6a. Menu localization (template <-> code <-> translations)
+
+```
+python tools/i18n_sync.py --check
+python tools/i18n_sync.py --check-translations
+```
+
+`--check` proves `dist\SKSE\Plugins\SLOVE\lang\template.json` holds exactly
+the English sentences `SLOVE_Menu.toml`, `Menu.cpp` and the Papyrus notifications
+can show, and that every value is still empty (it is a template, not a language). After changing
+any menu text, run `python tools/i18n_sync.py --write-template` and translate
+the new keys. `--check-translations [FILE_OR_FOLDER]` proves every file in the
+local `translations\` workspace (or the file/folder named on the command line)
+has every key, no orphaned key and unchanged `{}` placeholders; it is a
+translator tool, not a release gate.
+
+A missing key or a broken translation file is not fatal in game: the English
+sentence is shown. That means this check is the only place a stale translation
+is visible before a player sees English in a Chinese menu.
+
+**Pass:** both commands exit 0. `build.ps1` runs `--check` on every build when
+`python` is on PATH. The source tree and the FOMOD ship only `template.json` and
+`How To Translate.txt`; translations stay in `Data\SKSE\Plugins\SLOVE\lang` or
+in a separate translation mod.
+
 ## 7. Asset-path verification (the dog lesson)
 
 File lists and folders in the shipped overlays must point at things that

@@ -9,7 +9,22 @@ The menu is a front end for the file, not a second place where settings live: ea
 - **SKSE Menu Framework** (version 3). It is optional. Without it SLO VE runs as it always has, and you edit `SLOVE.toml` in a text editor.
 - Nothing else. The menu is `SKSE\Plugins\SLOVE.dll`, which is part of SLO VE for both SexLab flavours and needs no plugin slot.
 
-Open the Mod Control Panel with the framework's own key (**F1** unless you changed it in `SKSEMenuFramework.ini`) and pick **SLO VE** in the list on the left. There are six pages, one per section of the file: **Director**, **Voice**, **Expressions**, **SFX**, **Resistance** and **Milk**.
+Open the Mod Control Panel with the framework's own key (**F1** unless you changed it in `SKSEMenuFramework.ini`) and pick **SLO VE** in the list on the left. The pages are one per section of the file: **Director**, **Voice**, **Expressions**, **SFX**, **Resistance**, **Milk** and **Stripping**; the last page is **Language**.
+
+## Language
+
+The **Language** page changes the menu text. English is built in; every translation is a file in `Data\SKSE\Plugins\SLOVE\lang\<code>.json`. The page lists what is installed, and **Auto** follows the language picked in SKSE Menu Framework (its `[Fonts]` glyph language in `SKSEMenuFramework.ini`), falling back to the game's own `sLanguage` when the framework names no single language.
+
+- **The choice is saved to `Data\SKSE\Plugins\SLOVE\userConfigs.json`**, next to the language files. That file holds only the settings you changed, so it does not exist until you pick a language. Auto removes the key again. If the write cannot be read back, the page says so in amber instead of pretending it saved.
+- **The page text changes at once; the sidebar title changes on the next launch.** SKSE Menu Framework builds its section list once at startup, so the **Language** entry keeps the name it had when the game started.
+- **The scripts' messages follow the same language.** The willpower notices ("Your will breaks...") read the same dictionary through `SLOVE.dll`.
+- **A missing key, an empty value or a broken translation file falls back to English.** Nothing crashes and no button goes blank; the Language page lists any file that was skipped.
+
+### Translating the menu
+
+The keys are the English sentences; a translation is a flat JSON object that maps them to your language, and `template.json` in the same folder lists every key with an empty value. `How To Translate.txt` has the rules (translate values only, keep `{}` placeholders, UTF-8 without BOM). Put a file named `<code>.json` in `Data\SKSE\Plugins\SLOVE\lang` and press **Rescan translation files**.
+
+SLO VE does not ship translations: the repository and the release package contain only `template.json` and `How To Translate.txt`. Keep your file in `Data\SKSE\Plugins\SLOVE\lang`, or distribute it as a separate translation mod that wins over SLO VE. `python tools/i18n_sync.py <file-or-folder>` reports MISSING and ORPHANED keys while you work.
 
 ## Using it
 
@@ -39,7 +54,7 @@ A scene reads its settings when it starts, so a scene that is already running ke
 - **Settings the menu does not know** (a key added to the file by a newer version or by hand) still show up, as plain fields under *Other*.
 - **If the file is broken** (a typo from a hand edit), the page says where, and nothing is written until you fix the file and press **Reload from disk**. The menu never overwrites a file it cannot read.
 - **An update of SLO VE replaces `SLOVE.toml`**, as it always has, and your settings go back to the defaults. Keep a copy of your file. In Mod Organizer 2 you can avoid the problem altogether: put a copy of `SKSE\Plugins\SLOVE\SLOVE.toml` in a small mod of your own that wins over SLO VE. The menu edits whichever copy wins.
-- **The menu covers `SLOVE.toml` only.** Voice slots, routing and the engine settings stay in the [AudioUtil files](index.md), and the face presets in their JSON files.
+- **The settings pages cover `SLOVE.toml` only.** The Language page keeps its choice in `userConfigs.json`. Voice slots, routing and the engine settings stay in the [AudioUtil files](index.md), and the face presets in their JSON files.
 - **The console commands still work.** `sloveconfig reload` re-reads the file after a hand edit; the menu does that for you after each change it makes.
 
 ## If something is wrong

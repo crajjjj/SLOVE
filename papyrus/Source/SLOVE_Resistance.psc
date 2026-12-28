@@ -332,7 +332,7 @@ Function MaybeNotifyResistance(int before, int after)
 	int threshold = Math.Ceiling((after as float) / (pcnotifyinterval as float)) * pcnotifyinterval
 	if threshold > 0 && threshold < 100 && threshold < LastNotifiedBand
 		LastNotifiedBand = threshold
-		Debug.Notification("Your resolve weakens... (" + threshold + "%)")
+		Debug.Notification(SLOVE_Utils.TrInt("Your resolve weakens... ({}%)", threshold))
 	endif
 EndFunction
 
@@ -374,7 +374,7 @@ Function SetBrokenPoints(int value)
 	bool wasBroken = GetBrokenPoints() > 0
 	if !wasBroken && v > 0
 		if IsPlayer
-			Debug.Notification("Your will breaks...")
+			Debug.Notification(SLOVE_Utils.Tr("Your will breaks..."))
 		endif
 		;writes the hours and tells other mods (SLOVE_Break)
 		SLOVE_Utils.MarkBroken(Actorref, v)
@@ -455,12 +455,12 @@ Function CalculateStartupResistance()
 			; Director's list yet: from here on it ends on time
 			SLOVE_Utils.IndexBroken(Actorref)
 			if IsPlayer && scenestartnotification == 1
-				Debug.Notification("You are still broken (" + GetBrokenPoints() + " hours to recover)")
+				Debug.Notification(SLOVE_Utils.TrInt("You are still broken ({} hours to recover)", GetBrokenPoints()))
 			endif
 		else
 			SetResistance(100)
 			if IsPlayer && scenestartnotification == 1
-				Debug.Notification("You have recovered your composure")
+				Debug.Notification(SLOVE_Utils.Tr("You have recovered your composure"))
 			endif
 		endif
 		return
