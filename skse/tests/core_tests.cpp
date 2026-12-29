@@ -913,6 +913,27 @@ namespace
 		Check(BoneZones("NPC Head [Head]") == 0, "the head bone is no zone: the mouth has no bones");
 		Check(BoneZones("NPC Pelvis [Pelv]") == 0 && BoneZones("NPC L Thigh [LThg]") == 0, "the pelvis and a thigh are no zone");
 
+		// what stays on by its keyword or its flag
+		Check(IsStayOnKeyword("SexLabNoStrip") && IsStayOnKeyword("SexlabNoStrip") && IsStayOnKeyword("OStimNoStrip") &&
+				  IsStayOnKeyword("SPH_NoStrip"),
+			"NoStrip anywhere in a keyword keeps the item on, whoever defined it");
+		Check(IsStayOnKeyword("zad_Lockable") && IsStayOnKeyword("zad_InventoryDevice") && IsStayOnKeyword("zad_QuestItem"),
+			"Devious Devices stay on");
+		Check(!IsStayOnKeyword("ArmorCuirass") && !IsStayOnKeyword("SexLabAlwaysStrip") && !IsStayOnKeyword("zad_DeviousBelt") &&
+				  !IsStayOnKeyword(""),
+			"any other keyword does not");
+		const auto slot = [](int a_number) { return 1u << (a_number - 30); };
+		Check(IsDecoration(false, slot(56)) && IsDecoration(false, slot(61)) && IsDecoration(false, slot(44)),
+			"non-playable in a mod-added slot is a decoration (pubic hair, fluids)");
+		Check(!IsDecoration(false, slot(32)) && !IsDecoration(false, slot(30) | slot(31)) && !IsDecoration(false, slot(43)),
+			"non-playable in a clothing slot is what an NPC wears (Dremora mail)");
+		Check(!IsDecoration(false, slot(32) | slot(52)), "one clothing slot is enough to be clothing");
+		Check(!IsDecoration(true, slot(52)) && !IsDecoration(true, slot(32)), "a playable item is never a decoration");
+		Check(IsPubicHair("BG3 Pubes A", slot(47)) && IsPubicHair("TNG Pubic Hair Bikini Line Long", slot(52)), "wearable pubic hair is known by its name");
+		Check(IsPubicHair("!UBE\\armor\\bg3_pubes\\pubes_A_1.nif", slot(47)), "or by its mesh, whatever language the name is in");
+		Check(!IsPubicHair("Pubic Hair Print Dress", slot(32) | slot(52)), "a garment in a clothing slot is no hair, whatever its name");
+		Check(!IsPubicHair("Lace Panties", slot(52)) && !IsPubicHair("Public Servant's Sash", slot(49)) && !IsPubicHair("", slot(52)), "any other item is no hair");
+
 		Check(HalfToFloat(0x3C00) == 1.0f && HalfToFloat(0x3800) == 0.5f && HalfToFloat(0x0000) == 0.0f, "half floats decode");
 		Check(std::abs(HalfToFloat(0x2A66) - 0.05f) < 0.001f, "a small half float decodes");
 		Check(HalfToFloat(0x0001) > 0.0f && HalfToFloat(0x0001) < 1e-6f, "a subnormal half float decodes");

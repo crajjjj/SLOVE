@@ -343,7 +343,7 @@ Which armor is in the way is read from its mesh by `SLOVE.dll`, per armor, on th
 
 A zone is worked once per actor per scene, and nothing goes back on before the scene ends.
 
-**Never taken off:** a schlong or a strap-on (anything weighted to the penis shaft bones), a tongue, Devious Devices, items with the `SexLabNoStrip` keyword, items without a name, the slots in `keepslots`, and anything below the chest on an actor SexLab gave a strap-on. When a penis is in use and nothing is found covering it, the body-slot armor comes off, so a schlong that hides under a cuirass is not left hidden.
+**Never taken off:** a schlong or a strap-on (anything weighted to the penis shaft bones), a tongue, Devious Devices, items with a `NoStrip` keyword (`SexLabNoStrip`, `OStimNoStrip`, any mod's own), pubic hair (by the item's name or mesh), other non-playable extras in the slots 44 and up, items without a name, the slots in `keepslots`, and anything below the chest on an actor SexLab gave a strap-on. When a penis is in use and nothing is found covering it, the body-slot armor comes off, so a schlong that hides under a cuirass is not left hidden.
 
 !!! note "NPC-only scenes"
     Scenes the player is not in are stripped by SexLab as always.

@@ -12,7 +12,11 @@
 //   - a schlong or a strap-on (anything weighted to the penis shaft bones)
 //   - a tongue (anything weighted to tongue bones: it belongs in the mouth)
 //   - an item with no name (schlongs, skin patches, effect meshes)
-//   - an item with the SexLabNoStrip keyword, or a Devious Devices device
+//   - a non-playable item outside the clothing slots 30-43 (pubic hair, fluids,
+//     wounds); in those slots it is what an NPC wears and may go
+//   - pubic hair that is an ordinary wearable item, known by its name or mesh path
+//   - an item with a NoStrip keyword of any mod (SexLab goes by that part of the
+//     name too), or a Devious Devices device
 //   - an item in a slot the caller asked to keep
 //   - HDT-SMP collision proxies inside an outfit ("Virtual..." shapes) and culled
 //     shapes do not count towards their item

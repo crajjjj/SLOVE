@@ -1167,7 +1167,7 @@ key = "strip.keepslots"
 group = "What comes off"
 label = "Slots never touched"
 control = "text"
-tip = "Biped slot numbers whose items are never taken off, comma-separated, for example 52 or 49, 52. Leave empty for none. Schlongs, strap-ons, Devious Devices and SexLabNoStrip items are kept anyway."
+tip = "Biped slot numbers whose items are never taken off, comma-separated, for example 52 or 49, 52. Leave empty for none. Schlongs, strap-ons, pubic hair, Devious Devices and items marked NoStrip are kept anyway."
 
 [[setting]]
 key = "strip.redress"

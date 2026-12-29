@@ -7,7 +7,8 @@ Scriptname SLOVE_Strip Hidden
  (labia, anus, genitals, breasts) and the vertices that lie within reach of the
  opening, measured at rest on the pelvis, the upper spine or (the mouth) the head. An item with enough
  of either is in the way. The body itself, a schlong or strap-on, a tongue, a nameless item,
- a SexLabNoStrip or Devious Devices item and a kept slot are never reported.
+ a NoStrip or Devious Devices item, pubic hair and other non-playable extras, and a
+ kept slot are never reported.
 
  This script is the framework-free half: it unequips what the DLL names, keeps
  the list on the actor, and re-equips it. WHEN a zone comes into play is

@@ -156,6 +156,35 @@ namespace Core::Strip
 		return false;
 	}
 
+	// A keyword by which a mod says its item stays on. "NoStrip" anywhere in the name,
+	// because that is how SexLab reads it (SexLabNoStrip, OStimNoStrip, SPH_NoStrip...);
+	// the zad_ ones are Devious Devices.
+	inline bool IsStayOnKeyword(std::string_view a_editorID)
+	{
+		return ContainsNoCase(a_editorID, "NoStrip") || EqualsNoCase(a_editorID, "zad_Lockable") ||
+			EqualsNoCase(a_editorID, "zad_InventoryDevice") || EqualsNoCase(a_editorID, "zad_QuestItem");
+	}
+
+	// Biped slots 30 to 43, the ones the game's own clothes use.
+	inline constexpr std::uint32_t kClothingSlots = 0x3FFF;
+
+	// A non-playable item outside the clothing slots is no garment but something a mod
+	// hangs on the body: pubic hair, fluids, wounds. The flag alone does not say that,
+	// NPCs wear plenty of non-playable clothes (Dremora mail, Nightingale and Shrouded
+	// Armor, prison rags), and those have to come off.
+	inline bool IsDecoration(bool a_playable, std::uint32_t a_slots)
+	{
+		return !a_playable && (a_slots & kClothingSlots) == 0;
+	}
+
+	// Pubic hair made as an ordinary wearable item, playable and with armor keywords (BG3
+	// Pubes): nothing but its name or the path of its mesh tells it from a garment. The
+	// path is there for translated names.
+	inline bool IsPubicHair(std::string_view a_nameOrPath, std::uint32_t a_slots)
+	{
+		return (a_slots & kClothingSlots) == 0 && (ContainsNoCase(a_nameOrPath, "pubic") || ContainsNoCase(a_nameOrPath, "pubes"));
+	}
+
 	// The zones a skin bone belongs to, by its name. Substrings, because every body
 	// names these bones its own way around the same words: "NPC L Pussy02",
 	// "VaginaB1", "Vagina_L 1", "Clitoral1", "NPC LB Anus2", "Anus_Top_L 1",

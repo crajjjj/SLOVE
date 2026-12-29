@@ -164,6 +164,33 @@ namespace Strip
 			}
 		}
 
+		bool HasStayOnKeyword(const RE::TESObjectARMO* a_armor)
+		{
+			return std::ranges::any_of(a_armor->GetKeywords(), [](const RE::BGSKeyword* a_keyword) {
+				const char* id = a_keyword ? a_keyword->formEditorID.c_str() : nullptr;
+				return id && IsStayOnKeyword(id);
+			});
+		}
+
+		bool IsPubicHairItem(const RE::TESObjectARMO* a_armor, const char* a_name, std::uint32_t a_slots)
+		{
+			if (IsPubicHair(a_name, a_slots)) {
+				return true;
+			}
+			for (const auto* addon : a_armor->armorAddons) {
+				if (!addon) {
+					continue;
+				}
+				for (const auto& model : addon->bipedModels) {
+					const char* path = model.GetModel();
+					if (path && IsPubicHair(path, a_slots)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		// Why an armor is left alone no matter what it covers; nullptr = it may go.
 		const char* KeptBecause(RE::Actor* a_actor, RE::TESObjectARMO* a_armor, std::uint32_t a_keepSlots)
 		{
@@ -176,15 +203,17 @@ namespace Strip
 			if (!name || !*name) {
 				return "no name";
 			}
-			if ((a_armor->GetSlotMask().underlying() & a_keepSlots) != 0) {
+			const std::uint32_t slots = a_armor->GetSlotMask().underlying();
+			if (IsDecoration(a_armor->GetPlayable(), slots)) {
+				return "not playable";
+			}
+			if (IsPubicHairItem(a_armor, name, slots)) {
+				return "pubic hair";
+			}
+			if ((slots & a_keepSlots) != 0) {
 				return "kept slot";
 			}
-			for (const auto keyword : { "SexLabNoStrip"sv, "zad_Lockable"sv, "zad_InventoryDevice"sv, "zad_QuestItem"sv }) {
-				if (a_armor->HasKeywordString(keyword)) {
-					return "keyword";
-				}
-			}
-			return nullptr;
+			return HasStayOnKeyword(a_armor) ? "keyword" : nullptr;
 		}
 	}
 

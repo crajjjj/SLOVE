@@ -269,7 +269,8 @@ mmeminfullness = 20            # MME only: skip at/below this % fullness
 # stage's labels name, as soon as any contact is measured (PPA, or SexLab P+
 # 2.19's detector), else after "contactwait" seconds of the stage, else (nothing
 # installed that measures) at the start of the stage.
-# Never taken off: schlongs and strap-ons, Devious Devices, SexLabNoStrip items,
+# Never taken off: schlongs and strap-ons, Devious Devices, items with a NoStrip
+# keyword (SexLabNoStrip and the like), pubic hair and other non-playable extras,
 # nameless items, and the slots in "keepslots".
 # Try it without a scene: console "slovetest strip" lists what every worn armor
 # covers; "slovetest strip vagina" takes those off, "slovetest strip back" undoes it.
