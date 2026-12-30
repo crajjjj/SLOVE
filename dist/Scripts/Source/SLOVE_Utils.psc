@@ -25,6 +25,43 @@ Function WritetoErrorlogs(string Header = "Not Specified", String contents = "")
 	SLOVE_Log.WriteLog(Header + " : " + contents, 2)
 EndFunction
 
+;=== Localized player text (the menu's language choice) ===
+;The menu plugin owns lang\*.json and userConfigs.json; these natives read the
+;same table. A key is its English sentence. An older SLOVE.dll has no natives:
+;HasLocalization gates them, Tr returns the English key, and TrInt fills the
+;{} with its number, so a notification never shows a bare key, a blank or the
+;raw "{}" placeholder.
+Bool Function HasLocalization() Global
+	return SKSE.GetPluginVersion("SLOVE") >= 0x00090030
+EndFunction
+
+String Function Tr(String asKey) Global
+	if HasLocalization()
+		return TrNative(asKey)
+	endif
+	return asKey
+EndFunction
+
+String Function TrNative(String asKey) Global Native
+
+String Function TrInt(String asKey, Int aiValue) Global
+	if HasLocalization()
+		return TrIntNative(asKey, aiValue)
+	endif
+	int pos = StringUtil.Find(asKey, "{}")
+	if pos < 0
+		return asKey
+	endif
+	;Substring's length 0 means "to the end", so a {} at the start takes no head
+	string head = ""
+	if pos > 0
+		head = StringUtil.Substring(asKey, 0, pos)
+	endif
+	return head + aiValue + StringUtil.Substring(asKey, pos + 2)
+EndFunction
+
+String Function TrIntNative(String asKey, Int aiValue) Global Native
+
 ;A pack's variation is a consumer label: "D" (tag-shaped) packs dispatch like
 ;"B" - AudioUtil's tag scoring keys on facts, not on the label
 String Function DispatchVariation(String a_variation) Global

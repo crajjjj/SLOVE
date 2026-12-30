@@ -197,7 +197,7 @@ Function WatchBreaks()
 	bool pcWasBroken = StorageUtil.GetIntValue(playerref, "SLOVE_BrokenPoints", 0) > 0
 	float hoursLeft = SLOVE_Utils.SweepBroken()
 	if pcWasBroken && StorageUtil.GetIntValue(playerref, "SLOVE_BrokenPoints", 0) <= 0 && SLOVE_Config.GetInt("resistance.scenestartnotification", 1) == 1
-		Debug.Notification("You have recovered your composure")
+		Debug.Notification(SLOVE_Utils.Tr("You have recovered your composure"))
 	endif
 	if hoursLeft >= 0.0
 		;a little past the hour, so the update finds the break over
