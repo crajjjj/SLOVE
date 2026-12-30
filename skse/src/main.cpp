@@ -50,6 +50,7 @@ namespace
 			case MessagingInterface::kDataLoaded:
 				// every SKSE plugin is loaded by now: what is not here will not come
 				Env::Detect(g_skse);
+				Menu::InitializeLocalization();  // before Register: sidebar titles use the startup language
 				PPA::TryConnect();  // on the main thread, where PPA wants its listeners registered
 				Menu::Register();
 				break;

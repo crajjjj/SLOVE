@@ -32,6 +32,7 @@ Everything is configured in plain **TOML** files that reload live from the conso
 - [Configuration Overview](config/index.md) — the three TOML files, which one owns what, and how they merge
 - [SLOVE.toml Reference](config/slove.md) — every behaviour key: voice, expressions, sfx, resistance, milk
 - [In-Game Settings Menu](config/menu.md) - the same settings, changed in game (optional, needs SKSE Menu Framework)
+- [Translating the Menu](config/menu.md#translating-the-menu) - make the settings menu and its notifications follow your language
 - [Voice Overlays Reference](config/voices.md) - every slot and routing table
 - [AudioUtil.toml Reference](config/audioutil.md): the engine globals SLO VE sets (lipsync, gag)
 - [Willpower / Resistance](resistance.md) — how the optional break system works and how to tune it

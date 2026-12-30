@@ -5,6 +5,7 @@
 // CHECK counts failures and main returns non-zero when there are any.
 
 #include "core/ConfigDoc.h"
+#include "core/I18n.h"
 #include "core/Labels.h"
 #include "core/Model.h"
 #include "core/Schema.h"
@@ -1109,6 +1110,110 @@ namespace
 	}
 }
 
+	void TestI18n(const fs::path& a_dir)
+	{
+		using Pairs = std::vector<std::pair<std::string, std::string>>;
+		Pairs       values;
+		std::string error;
+
+		// the flat JSON reader: objects of strings, the shape both a dictionary and
+		// userConfigs.json have
+		Check(I18n::ParseFlatJson(R"({"a":"b","$name":"Test"})", values, error), "a flat object parses", error);
+		Check(values.size() == 2 && values[0].first == "a" && values[0].second == "b", "a flat object keeps its pairs");
+		Check(I18n::ParseFlatJson("\xEF\xBB\xBF{\"a\":\"b\"}", values, error), "a UTF-8 BOM is tolerated", error);
+		Check(values.size() == 1 && values[0].second == "b", "a BOM does not become part of a key");
+		Check(I18n::ParseFlatJson(R"({"k":"a\"b\\c\nd"})", values, error), "escapes parse", error);
+		Check(values.size() == 1 && values[0].second == "a\"b\\c\nd", "escapes decode");
+		Check(I18n::ParseFlatJson(R"({"k":"\u4e2d\u6587"})", values, error), "a \\u escape parses", error);
+		Check(values.size() == 1 && values[0].second == "\xE4\xB8\xAD\xE6\x96\x87", "a \\u escape becomes UTF-8");
+		Check(I18n::ParseFlatJson(R"({"k":"\uD83D\uDE00"})", values, error), "a surrogate pair parses", error);
+		Check(values.size() == 1 && values[0].second == "\xF0\x9F\x98\x80", "a surrogate pair becomes UTF-8");
+		Check(!I18n::ParseFlatJson(R"({"a":1})", values, error) && !error.empty(), "a non-string value is rejected");
+		Check(!I18n::ParseFlatJson(R"({"a":"b",})", values, error) && !error.empty(), "a trailing comma is rejected");
+		Check(!I18n::ParseFlatJson("[]", values, error) && !error.empty(), "an array is not a flat object");
+
+		Check(I18n::GameLanguageCode("CHINESE") == "zh", "CHINESE maps to zh");
+		Check(I18n::GameLanguageCode(" Taiwanese ") == "zh_TW", "TAIWANESE maps to zh_TW");
+		Check(I18n::GameLanguageCode("Klingon").empty(), "an unknown game language maps to nothing");
+
+		const auto      work = fs::temp_directory_path() / "slove-core-tests-i18n";
+		std::error_code ec;
+		fs::remove_all(work, ec);
+		fs::create_directories(work / "lang", ec);
+		WriteAll(work / "SKSEMenuFramework.ini", "[Fonts]\r\nEnableChinese = true\r\nEnablePolish = false\r\n");
+		Check(I18n::ReadFrameworkLanguage(work / "SKSEMenuFramework.ini") == "zh", "the framework's glyph language maps to a language code");
+		WriteAll(work / "SKSEMenuFramework.ini", "[Fonts]\r\nEnableChinese = true\r\nEnableJapanese = true\r\n");
+		Check(I18n::ReadFrameworkLanguage(work / "SKSEMenuFramework.ini").empty(), "a custom multi-glyph selection names no single language");
+		WriteAll(work / "SKSEMenuFramework.ini", "[Fonts]\r\nEnableChinese = false\r\n");
+		Check(I18n::ReadFrameworkLanguage(work / "SKSEMenuFramework.ini").empty(), "the default glyph language names none");
+		WriteAll(work / "lang" / "template.json", R"({"Hello":"","$name":"template"})");
+		WriteAll(work / "lang" / "zh_CN.json",
+			R"({"$name":"\u7B80\u4F53\u4E2D\u6587","Hello":"\u4F60\u597D","Hi {}":"\u4F60\u597D {}","Bad {}":"\u574F {}{}","Empty":"","Open":"\u6253\u5F00\uFF08\u901A\u7528\uFF09"})");
+		WriteAll(work / "lang" / "bad.json", "{ not json }");
+
+		I18n::ResetForTests();
+		I18n::Initialize(work, "zh");
+		Check(I18n::LanguageCode() == "zh_CN", "auto follows the resolved language and its region variant", I18n::LanguageCode());
+		Check(I18n::LanguageName() == "\xE7\xAE\x80\xE4\xBD\x93\xE4\xB8\xAD\xE6\x96\x87", "a language names itself with $name");
+		Check(std::string{ I18n::Tr("Hello") } == "\xE4\xBD\xA0\xE5\xA5\xBD", "a key is translated");
+		Check(std::string{ I18n::Tr("Missing") } == "Missing", "a missing key falls back to English");
+		Check(std::string{ I18n::Tr("Empty") } == "Empty", "an empty translation falls back to English");
+		Check(std::string{ I18n::Tr("Open") } == "\xE6\x89\x93\xE5\xBC\x80\xEF\xBC\x88\xE9\x80\x9A\xE7\x94\xA8\xEF\xBC\x89", "the plain key still works");
+		Check(I18n::FmtTr("Hi {}", 3) == "\xE4\xBD\xA0\xE5\xA5\xBD 3", "FmtTr formats a translation");
+		Check(I18n::FmtTr("Bad {}", 7) == "Bad 7", "a translation with other placeholders is ignored");
+		Check(I18n::FmtTr("Your resolve weakens... ({}%)", 75) == "Your resolve weakens... (75%)", "FmtTr handles a literal percent next to a placeholder");
+		Check(!I18n::LoadError().empty() && I18n::LoadError().find("bad.json") != std::string::npos, "a broken dictionary is reported");
+		Check(I18n::Languages().size() == 2, "template.json is not a language and the broken file is skipped", std::to_string(I18n::Languages().size()));
+
+		// language switching and the JSON config: written, read back, and auto means
+		// "no locale key", not an empty string
+		Check(I18n::SetLanguage("en"), "English can be selected");
+		Check(I18n::LanguageCode() == "en" && std::string{ I18n::Tr("Hello") } == "Hello", "English shows the English key");
+		Check(fs::exists(work / "userConfigs.json"), "a choice creates userConfigs.json");
+		Check(I18n::Preference() == "en", "the choice reads back from memory");
+		{
+			const auto text = ReadAll(work / "userConfigs.json");
+			Check(text.find("\"locale\": \"en\"") != std::string::npos, "the choice is in the file", text);
+		}
+		Check(I18n::SetLanguage("auto"), "auto can be selected");
+		Check(I18n::LanguageCode() == "zh_CN", "auto resolves to the game language again");
+		Check(!fs::exists(work / "userConfigs.json"), "auto deletes the key and leaves no empty file");
+		Check(I18n::SetLanguage("zh-CN"), "a hyphenated code is matched");
+		Check(I18n::Preference() == "zh_CN", "the saved code is the file's code, not the request's spelling");
+		Check(I18n::SaveError().empty(), "a successful save leaves no error", I18n::SaveError());
+		Check(!I18n::SetLanguage("fr"), "a language without a dictionary is refused");
+		Check(I18n::LanguageCode() == "zh_CN", "a refused language leaves the previous one in effect");
+		Check(!I18n::SaveError().empty(), "a refused language reports why");
+
+		// a bad translation file replaces nothing; a new file appears on Reload
+		WriteAll(work / "lang" / "fr.json", R"({"$name":"Fran\u00E7ais","Hello":"Bonjour"})");
+		I18n::Reload();
+		Check(I18n::Languages().size() == 3, "Reload picks up a new dictionary", std::to_string(I18n::Languages().size()));
+		Check(I18n::SetLanguage("fr"), "the new language can be selected");
+		Check(I18n::FmtTr("Hi {}", 1) == "Hi 1", "a missing translation in the new file falls back to English");
+		I18n::ResetForTests();
+		fs::remove_all(work, ec);
+
+		// the shipped template is valid JSON with a value for no key yet
+		const auto shippedTemplate = a_dir / "lang" / "template.json";
+		if (fs::exists(shippedTemplate)) {
+			Pairs templateValues;
+			Check(I18n::ParseFlatJson(ReadAll(shippedTemplate), templateValues, error), "the shipped template parses", error);
+			Check(templateValues.size() > 300, "the shipped template holds the menu keys", std::to_string(templateValues.size()));
+			bool allEmpty = true;
+			for (const auto& [key, value] : templateValues) {
+				allEmpty = allEmpty && value.empty();
+			}
+			Check(allEmpty, "every template value is empty");
+		}
+
+		// the shipped configs.json is the read-only default layer; with no dictionary
+		// for the game's language, auto falls back to English, not to a missing file
+		I18n::Initialize(a_dir, "zh");
+		Check(I18n::LanguageCode() == "en", "the shipped config defaults to auto and falls back to English");
+		I18n::ResetForTests();
+	}
+
 int main(int argc, char** argv)
 {
 	if (argc < 2) {
@@ -1130,6 +1235,7 @@ int main(int argc, char** argv)
 	TestSchema(dir, original);
 	TestModel(dir, original);
 	TestRewrite(dir, original);
+	TestI18n(dir);
 
 	std::cout << g_checks << " checks, " << g_failures << " failed\n";
 	return g_failures == 0 ? 0 : 1;

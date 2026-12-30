@@ -1,0 +1,69 @@
+SLO VE - How To Translate The In-Game Menu
+===========================================
+
+The menu text is in one flat JSON file per language. The English sentence is the
+key: you translate the value, never the key. A missing key, an empty value or a
+broken file falls back to the English sentence, so a partial translation is safe.
+
+Where the files go
+------------------
+For your own game:      Data\SKSE\Plugins\SLOVE\lang\<code>.json
+To share it:            put the same file in its own mod at the same relative
+                        path. SLO VE itself ships only template.json and this
+                        guide - it does not carry translations.
+
+<code> is a language code such as zh_CN, zh_TW, fr or de. - and _ both work.
+The first entry names the language in the menu:
+
+    {
+      "$name": "<your language>",
+      "Scene voices": "...",
+      ...
+    }
+
+Start from template.json. It lists every key the menu can show. It is not a
+language and is never loaded as one.
+
+Rules
+-----
+1. Translate the VALUES only. The keys must stay byte-for-byte as they are.
+2. Keep every placeholder exactly: {} (same count and order as the English).
+   A translated string whose placeholders do not match is ignored and the
+   English sentence is shown instead.
+3. Keep % signs and units (s, h, %) as they are.
+4. UTF-8 without a BOM. Valid JSON: double quotes, commas between entries, no
+   comments and no trailing comma. Do not use ## in a translation: ImGui reads
+   it as the start of a widget id.
+5. Do not translate product names: SLO VE, SexLab, SexLab P+, SKSE, SKSE Menu
+   Framework, AudioUtil, PapyrusUtil, Mfg Fix NG, Accurate Penetration, SOS,
+   TNG, MFEE, Devious Devices, Oninus Lactis NG, Milk Mod Economy, TOML and the
+   file names.
+6. The sidebar entry is built when the game starts. A language switch changes
+   the page text on the next frame; the sidebar title changes on the next launch.
+7. Chinese, Japanese and Korean need a framework font: in
+   Data\SKSE\Plugins\SKSEMenuFramework.ini set [Fonts] EnableChinese = true
+   (or EnableJapanese / EnableKorean) and put the font file named by
+   PrimaryFont in Data\SKSE\Plugins\Fonts. Without it those characters show
+   as squares or question marks.
+
+Checking your work
+------------------
+Point the tool at your file, or at the folder that holds it:
+
+    python tools/i18n_sync.py "D:\...\Data\SKSE\Plugins\SLOVE\lang\zh_CN.json"
+    python tools/i18n_sync.py --check-translations "D:\...\Data\SKSE\Plugins\SLOVE\lang"
+
+A folder checks every *.json in it; template.json is skipped. With no path the
+tool looks in the repository's translations\ folder.
+
+The first prints MISSING (a key the code has and your file lacks) and ORPHANED
+(a key your file has and the code no longer uses, usually because an English
+sentence was reworded). The second fails on missing, orphaned or placeholder
+mismatched entries.
+
+For the person updating the menu: after adding or rewording any English text in
+SLOVE_Menu.toml or Menu.cpp, run
+
+    python tools/i18n_sync.py --write-template
+
+and translate the new keys.

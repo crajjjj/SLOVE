@@ -16,6 +16,9 @@ dist/SKSE/Plugins/SLOVE/SLOVE.defaults.toml
 *.ppj
 site/
 
+# local translation workspace (never shipped; translators keep their own files)
+translations/
+
 # python bytecode (tools/tonguefit, tools/packcheck)
 __pycache__/
 *.pyc

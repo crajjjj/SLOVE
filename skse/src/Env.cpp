@@ -19,6 +19,7 @@ namespace Env
 			"igButton",
 			"igCheckbox",
 			"igCollapsingHeader_TreeNodeFlags",
+			"igCombo_Str_arr",
 			"igEndTooltip",
 			"igGetFontSize",
 			"igInputFloat",

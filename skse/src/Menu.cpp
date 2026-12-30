@@ -3,6 +3,7 @@
 #include "Bridge.h"
 #include "Env.h"
 #include "Ui.h"
+#include "core/I18n.h"
 #include "core/Model.h"
 
 #include <cmath>
@@ -86,13 +87,28 @@ namespace Menu
 			Ui::PopStyleColor();
 		}
 
+		// ImGui uses the label as the widget id. The display text is translated,
+		// the id must not be: the English key (or the key's TOML name) keeps a
+		// slider, a check box or a text field the same widget across a language
+		// switch, so an open edit and the menu's state survive it.
+		std::string IdLabel(std::string_view a_display, std::string_view a_id)
+		{
+			std::string out{ a_display };
+			for (auto at = out.find("##"); at != std::string::npos; at = out.find("##", at)) {
+				out.erase(at, 2);  // a translation must not open an ImGui id
+			}
+			out += "##";
+			out += a_id;
+			return out;
+		}
+
 		const char* NeedsText(Core::Needs a_needs)
 		{
 			switch (a_needs) {
 			case Core::Needs::PPlus:
-				return "Only does something on SexLab P+ (not on classic SexLab).";
+				return Core::I18n::Tr("Only does something on SexLab P+ (not on classic SexLab).");
 			case Core::Needs::PPlus219:
-				return "Only does something on SexLab P+ 2.19 or newer.";
+				return Core::I18n::Tr("Only does something on SexLab P+ 2.19 or newer.");
 			default:
 				return "";
 			}
@@ -105,20 +121,19 @@ namespace Menu
 			}
 			Ui::PushTextWrapPos(Ui::GetFontSize() * 30.0f);
 			if (!a_row.tip.empty()) {
-				Ui::TextUnformatted(a_row.tip.c_str());
+				Ui::TextUnformatted(Core::I18n::Tr(a_row.tip));
 			}
 			if (a_row.shipped) {
-				const std::string line = "Default: " + Core::Display(*a_row.shipped);
-				Ui::TextUnformatted(line.c_str());
+				Ui::TextUnformatted(Core::I18n::FmtTr("Default: {}", Core::Display(*a_row.shipped)).c_str());
 			}
 			if (!a_met) {
 				Colored(kWarn, NeedsText(a_row.needs));
 			}
 			if (!a_row.inFile) {
-				Colored(kWarn, "Not in your SLOVE.toml. Until you add it the scripts use their own fallback for it, which is often 0 and not the default shown here.");
+				Colored(kWarn, Core::I18n::Tr("Not in your SLOVE.toml. Until you add it the scripts use their own fallback for it, which is often 0 and not the default shown here."));
 			}
 			if (a_row.failed) {
-				Colored(kWarn, "The last change to this setting could not be written.");
+				Colored(kWarn, Core::I18n::Tr("The last change to this setting could not be written."));
 			}
 			Colored(kHint, a_row.key);
 			Ui::PopTextWrapPos();
@@ -180,10 +195,11 @@ namespace Menu
 			}
 			const auto kind = Core::KindOf(shown);
 
-			std::string label = row.label;
+			std::string label = Core::I18n::Tr(row.label);
 			if (!row.unit.empty() && row.control != Core::Control::Percent) {
 				label += " (" + row.unit + ")";
 			}
+			const std::string widgetLabel = IdLabel(label, row.key);
 
 			Ui::PushID(static_cast<int>(a_index));
 			if (!met) {
@@ -194,24 +210,24 @@ namespace Menu
 			if (kind == Core::Kind::Bool) {
 				// a TOML boolean someone added by hand: keep it a boolean
 				bool value = std::get<bool>(row.edit);
-				if (Ui::Checkbox(label.c_str(), &value)) {
+				if (Ui::Checkbox(widgetLabel.c_str(), &value)) {
 					row.edit = value;
 				}
 			} else if (row.control == Core::Control::Flag && kind == Core::Kind::Int) {
 				bool value = std::get<std::int64_t>(shown) != 0;
-				if (Ui::Checkbox(label.c_str(), &value)) {
+				if (Ui::Checkbox(widgetLabel.c_str(), &value)) {
 					row.edit = std::int64_t{ value ? 1 : 0 };  // an int, never true/false: the scripts read flags with GetInt
 				}
 			} else if (kind == Core::Kind::Int) {
 				int value = ToInt(shown);
 				bool changed = false;
 				if (row.control == Core::Control::Percent) {
-					changed = Ui::SliderInt(label.c_str(), &value, 0, 100, "%d%%", Ui::ImGuiSliderFlags_AlwaysClamp);
+					changed = Ui::SliderInt(widgetLabel.c_str(), &value, 0, 100, "%d%%", Ui::ImGuiSliderFlags_AlwaysClamp);
 				} else if (row.min && row.max) {
-					changed = Ui::SliderInt(label.c_str(), &value, static_cast<int>(*row.min), static_cast<int>(*row.max), "%d", Ui::ImGuiSliderFlags_AlwaysClamp);
+					changed = Ui::SliderInt(widgetLabel.c_str(), &value, static_cast<int>(*row.min), static_cast<int>(*row.max), "%d", Ui::ImGuiSliderFlags_AlwaysClamp);
 				} else {
 					const int step = row.step ? std::max(1, static_cast<int>(*row.step)) : 1;
-					changed = Ui::InputInt(label.c_str(), &value, step, step * 10);
+					changed = Ui::InputInt(widgetLabel.c_str(), &value, step, step * 10);
 				}
 				if (changed) {
 					if (row.min) {
@@ -226,10 +242,10 @@ namespace Menu
 				float value = static_cast<float>(std::get<double>(row.edit));
 				bool  changed = false;
 				if (row.min && row.max) {
-					changed = Ui::SliderFloat(label.c_str(), &value, static_cast<float>(*row.min), static_cast<float>(*row.max), "%.2f", Ui::ImGuiSliderFlags_AlwaysClamp);
+					changed = Ui::SliderFloat(widgetLabel.c_str(), &value, static_cast<float>(*row.min), static_cast<float>(*row.max), "%.2f", Ui::ImGuiSliderFlags_AlwaysClamp);
 				} else {
 					const float step = row.step ? static_cast<float>(*row.step) : 0.1f;
-					changed = Ui::InputFloat(label.c_str(), &value, step, step * 10.0f, "%.2f");
+					changed = Ui::InputFloat(widgetLabel.c_str(), &value, step, step * 10.0f, "%.2f");
 				}
 				if (changed) {
 					if (row.min) {
@@ -244,7 +260,7 @@ namespace Menu
 				// longer than the field can hold: editing it here would cut it short
 				Ui::TextUnformatted(label.c_str());
 				Ui::SameLine();
-				Colored(kHint, "(too long to edit here: change it in SLOVE.toml)");
+				Colored(kHint, Core::I18n::Tr("(too long to edit here: change it in SLOVE.toml)"));
 			} else {
 				const auto& current = std::get<std::string>(row.edit);
 				if (ui.text.size() != kTextCapacity) {
@@ -258,7 +274,7 @@ namespace Menu
 					ui.textInit = true;
 				}
 				Ui::SetNextItemWidth(Ui::GetFontSize() * 22.0f);
-				if (Ui::InputText(label.c_str(), ui.text.data(), ui.text.size())) {
+				if (Ui::InputText(widgetLabel.c_str(), ui.text.data(), ui.text.size())) {
 					row.edit = std::string{ ui.text.data() };
 					ui.textFor = std::get<std::string>(row.edit);
 				}
@@ -276,14 +292,14 @@ namespace Menu
 
 			if (!row.inFile) {
 				Ui::SameLine();
-				Colored(kWarn, "not in your file");
+				Colored(kWarn, Core::I18n::Tr("not in your file"));
 				Ui::SameLine();
-				if (Ui::SmallButton("add")) {
+				if (Ui::SmallButton(IdLabel(Core::I18n::Tr("add"), std::string{ "add:" } + row.key).c_str())) {
 					g_adds.push_back(a_index);
 				}
 			} else if (row.shipped && !Core::SameValue(row.edit, *row.shipped)) {
 				Ui::SameLine();
-				if (Ui::SmallButton("reset")) {
+				if (Ui::SmallButton(IdLabel(Core::I18n::Tr("reset"), std::string{ "reset:" } + row.key).c_str())) {
 					g_model.ResetToDefault({ a_index });
 				}
 			}
@@ -316,10 +332,11 @@ namespace Menu
 			auto& page = g_model.Pages()[a_page];
 			Ui::PushID(static_cast<int>(1000 + a_page));
 			if (!page.note.empty()) {
-				Colored(kHint, page.note);
+				Colored(kHint, Core::I18n::Tr(page.note));
 			}
 			for (const auto& group : page.groups) {
-				if (Ui::CollapsingHeader(group.title.c_str(), Ui::ImGuiTreeNodeFlags_DefaultOpen)) {
+				const std::string header = IdLabel(Core::I18n::Tr(group.title), page.section + "/" + group.title);
+				if (Ui::CollapsingHeader(header.c_str(), Ui::ImGuiTreeNodeFlags_DefaultOpen)) {
 					for (const auto index : group.rows) {
 						DrawRow(index);
 					}
@@ -344,18 +361,18 @@ namespace Menu
 		{
 			const auto& env = Env::Get();
 			Ui::PushTextWrapPos(0.0f);
-			Ui::TextUnformatted("Saved to SLOVE.toml as you change them. They apply from the next scene; volumes at once.");
+			Ui::TextUnformatted(Core::I18n::Tr("Saved to SLOVE.toml as you change them. They apply from the next scene; volumes at once."));
 			if (!env.audioUtil) {
-				Colored(kWarn, "AudioUtil is not loaded. SLO VE reads its settings through AudioUtil, so nothing set here takes effect until it is installed.");
+				Colored(kWarn, Core::I18n::Tr("AudioUtil is not loaded. SLO VE reads its settings through AudioUtil, so nothing set here takes effect until it is installed."));
 			}
 			if (!g_writeError.empty()) {
-				Colored(kWarn, g_writeError);
+				Colored(kWarn, Core::I18n::Tr(g_writeError));
 			}
 			if (Bridge::PendingSeconds() > kSlowReload) {
-				Colored(kWarn, "AudioUtil has not confirmed re-reading the file yet. Your changes ARE saved; they are picked up after a game load, or at once with the console command: sloveconfig reload");
+				Colored(kWarn, Core::I18n::Tr("AudioUtil has not confirmed re-reading the file yet. Your changes ARE saved; they are picked up after a game load, or at once with the console command: sloveconfig reload"));
 			}
 			if (g_model.Ok() && !g_model.HasDefaults()) {
-				Colored(kHint, "SLOVE.defaults.toml is missing, so default values and reset are unavailable.");
+				Colored(kHint, Core::I18n::Tr("SLOVE.defaults.toml is missing, so default values and reset are unavailable."));
 			}
 			Ui::PopTextWrapPos();
 			Ui::Separator();
@@ -374,26 +391,24 @@ namespace Menu
 				changed += row.shipped && !Core::SameValue(row.edit, *row.shipped) ? 1 : 0;
 			}
 			if (g_confirmReset == a_thunk) {
-				const std::string ask = "Reset " + std::to_string(changed) + " setting(s) on this page to their defaults?";
-				Colored(kWarn, ask);
+				Colored(kWarn, Core::I18n::FmtTr("Reset {} setting(s) on this page to their defaults?", changed));
 				Ui::SameLine();
-				if (Ui::SmallButton("Yes, reset")) {
+				if (Ui::SmallButton(IdLabel(Core::I18n::Tr("Yes, reset"), "yes-reset").c_str())) {
 					g_model.ResetToDefault(rows);
 					g_confirmReset = kNone;
 				}
 				Ui::SameLine();
-				if (Ui::SmallButton("Cancel")) {
+				if (Ui::SmallButton(IdLabel(Core::I18n::Tr("Cancel"), "cancel-reset").c_str())) {
 					g_confirmReset = kNone;
 				}
 			} else if (changed > 0) {
-				if (Ui::Button("Reset this page to defaults")) {
+				if (Ui::Button(IdLabel(Core::I18n::Tr("Reset this page to defaults"), "reset-page").c_str())) {
 					g_confirmReset = a_thunk;
 				}
 				Ui::SameLine();
 			}
 			if (missing > 0) {
-				const std::string label = "Add " + std::to_string(missing) + " missing setting(s) to my file";
-				if (Ui::Button(label.c_str())) {
+				if (Ui::Button(IdLabel(Core::I18n::FmtTr("Add {} missing setting(s) to my file", missing), "add-missing").c_str())) {
 					for (const auto index : rows) {
 						if (!g_model.Rows()[index].inFile) {
 							g_adds.push_back(index);
@@ -402,7 +417,7 @@ namespace Menu
 				}
 				Ui::SameLine();
 			}
-			if (Ui::Button("Reload from disk")) {
+			if (Ui::Button(IdLabel(Core::I18n::Tr("Reload from disk"), "reload-disk").c_str())) {
 				g_reloadAsked = true;
 			}
 			Ui::PopID();
@@ -452,27 +467,34 @@ namespace Menu
 			return ok;
 		}
 
+		// The start of any menu frame: count it, and notice when the menu was closed
+		// and opened again (the file may have changed on disk meanwhile).
+		void BeginFrame()
+		{
+			const auto now = Clock::now();
+			++g_frame;
+			if (now - g_lastFrame > kReopenGap) {
+				// an edit from before the gap goes to the file first: the
+				// re-read below would otherwise replace it with what is on disk
+				bool lost = false;
+				if (g_model.Ok()) {
+					QueueLeftBehind(true);
+					lost = !Flush();
+				}
+				Reopened();
+				if (lost) {
+					// the re-read dropped it, so say so instead of showing nothing
+					g_writeError = "A change made before the menu was last closed could not be written to SLOVE.toml (is the file read-only?) and was dropped.";
+				}
+			}
+			g_lastFrame = now;
+		}
+
 		void RenderPage(std::size_t a_thunk) noexcept
 		{
 			try {
 				std::scoped_lock lock{ g_lock };
-				const auto       now = Clock::now();
-				++g_frame;
-				if (now - g_lastFrame > kReopenGap) {
-					// an edit from before the gap goes to the file first: the
-					// re-read below would otherwise replace it with what is on disk
-					bool lost = false;
-					if (g_model.Ok()) {
-						QueueLeftBehind(true);
-						lost = !Flush();
-					}
-					Reopened();
-					if (lost) {
-						// the re-read dropped it, so say so instead of showing nothing
-						g_writeError = "A change made before the menu was last closed could not be written to SLOVE.toml (is the file read-only?) and was dropped.";
-					}
-				}
-				g_lastFrame = now;
+				BeginFrame();
 
 				DrawStatus();
 
@@ -491,13 +513,13 @@ namespace Menu
 				}
 				if (!g_model.Ok()) {
 					Ui::PushTextWrapPos(0.0f);
-					Colored(kWarn, "SLOVE.toml cannot be used: " + g_model.Error());
-					Ui::TextUnformatted("Nothing is written while the file is in this state. Fix it in a text editor, then press Reload from disk.");
+					Colored(kWarn, Core::I18n::FmtTr("SLOVE.toml cannot be used: {}", g_model.Error()));
+					Ui::TextUnformatted(Core::I18n::Tr("Nothing is written while the file is in this state. Fix it in a text editor, then press Reload from disk."));
 					Ui::PopTextWrapPos();
 				}
 				for (const auto page : pages) {
 					if (pages.size() > 1) {
-						Colored(kHint, g_model.Pages()[page].title);
+						Colored(kHint, Core::I18n::Tr(g_model.Pages()[page].title));
 					}
 					DrawPage(page);
 				}
@@ -519,6 +541,98 @@ namespace Menu
 					logger::error("menu page failed");
 				}
 			}
+		}
+
+		// The Language page: a dropdown over lang\*.json and every failure spelled
+		// out instead of swallowed.
+		void RenderLanguagePage() noexcept
+		{
+			try {
+				std::scoped_lock lock{ g_lock };
+				BeginFrame();
+
+				const auto& languages = Core::I18n::Languages();
+				const auto  preference = Core::I18n::Preference();
+				const auto  name = Core::I18n::LanguageName();
+
+				Ui::PushTextWrapPos(0.0f);
+				Ui::TextUnformatted(Core::I18n::Tr("The menu text and the scripts' messages follow the language picked here."));
+				Ui::Spacing();
+
+				if (languages.size() > 1) {
+					std::vector<const char*> items;
+					items.push_back(Core::I18n::Tr("Auto (framework, then game)"));
+					for (const auto& language : languages) {
+						items.push_back(language.name.c_str());
+					}
+					int selected = 0;
+					if (!preference.empty()) {
+						for (std::size_t i = 0; i < languages.size(); ++i) {
+							if (languages[i].code == preference) {
+								selected = static_cast<int>(i) + 1;
+							}
+						}
+					}
+					Ui::TextUnformatted(Core::I18n::Tr("Language"));
+					Ui::SameLine();
+					Ui::SetNextItemWidth(Ui::GetFontSize() * 16.0f);
+					if (Ui::Combo("##language", &selected, items.data(), static_cast<int>(items.size()))) {
+						const bool ok = selected == 0 ? Core::I18n::SetLanguage("") : Core::I18n::SetLanguage(languages[static_cast<std::size_t>(selected - 1)].code);
+						if (ok) {
+							logger::info("menu language: {} ({})", Core::I18n::LanguageCode(), Core::I18n::LanguageName());
+						} else {
+							logger::warn("menu language could not be changed: {}", Core::I18n::SaveError());
+						}
+					}
+				} else {
+					Colored(kHint, Core::I18n::Tr("No translation files are installed yet. Put a <code>.json file in Data\\SKSE\\Plugins\\SLOVE\\lang and press Rescan."));
+				}
+				Ui::Spacing();
+				Colored(kHint, Core::I18n::FmtTr("Now showing: {}", name));
+				if (preference.empty()) {
+					Colored(kHint, Core::I18n::FmtTr("Auto follows the SKSE Menu Framework's language; if the framework names none, it follows the game. Now showing {}.", name));
+				}
+				if (Ui::Button(IdLabel(Core::I18n::Tr("Rescan translation files"), "rescan").c_str())) {
+					Core::I18n::Reload();
+					logger::info("menu language files rescanned: {} language(s)", Core::I18n::Languages().size());
+				}
+				Ui::Spacing();
+				Colored(kHint, Core::I18n::Tr("Translation files: Data\\SKSE\\Plugins\\SLOVE\\lang\\<code>.json. template.json is the list of keys to translate and is never loaded as a language."));
+				const auto saveError = Core::I18n::SaveError();
+				if (!saveError.empty()) {
+					Ui::Spacing();
+					Colored(kWarn, Core::I18n::Tr("The language choice could not be saved:"));
+					Colored(kWarn, saveError);
+				}
+				const auto loadError = Core::I18n::LoadError();
+				if (!loadError.empty()) {
+					Ui::Spacing();
+					Colored(kWarn, Core::I18n::Tr("Some language files were skipped:"));
+					Colored(kWarn, loadError);
+				}
+				Ui::PopTextWrapPos();
+
+				if (g_model.Ok()) {
+					QueueLeftBehind();
+				}
+				Flush();
+				Bridge::Pump();
+			} catch (const std::exception& e) {
+				if (!g_loggedFault) {
+					g_loggedFault = true;
+					logger::error("language page failed: {}", e.what());
+				}
+			} catch (...) {
+				if (!g_loggedFault) {
+					g_loggedFault = true;
+					logger::error("language page failed");
+				}
+			}
+		}
+
+		void __stdcall LanguagePageThunk()
+		{
+			RenderLanguagePage();
 		}
 
 		template <std::size_t I>
@@ -556,6 +670,38 @@ namespace Menu
 		}
 	}
 
+	void InitializeLocalization()
+	{
+		try {
+			// Auto follows the language the player picked in SKSE Menu Framework: its
+			// [Fonts] glyph-language flags are the only language the framework makes
+			// visible to plugins, and they name the glyphs the menu can actually draw.
+			// When the framework names no single language (Default, or Custom with
+			// several ranges), fall back to the game's own parsed sLanguage.
+			const auto frameworkLanguage = Core::I18n::ReadFrameworkLanguage(Env::Get().configDir.parent_path() / "SKSEMenuFramework.ini");
+			std::string gameLanguage;
+			if (frameworkLanguage.empty()) {
+				if (const auto ini = RE::INISettingCollection::GetSingleton()) {
+					if (const auto setting = ini->GetSetting("sLanguage:General")) {
+						if (const char* value = setting->GetString()) {
+							gameLanguage = value;
+						}
+					}
+				}
+			}
+			const auto language = frameworkLanguage.empty() ? Core::I18n::GameLanguageCode(gameLanguage) : frameworkLanguage;
+			Core::I18n::Initialize(Env::Get().configDir, language);
+			logger::info("language: {} ({}), framework language '{}', game language '{}', {} dictionary file(s), choice '{}'",
+				Core::I18n::LanguageCode(), Core::I18n::LanguageName(), frameworkLanguage, gameLanguage,
+				Core::I18n::Languages().empty() ? 0 : Core::I18n::Languages().size() - 1, Core::I18n::Preference());
+			if (!Core::I18n::LoadError().empty()) {
+				logger::warn("language files: {}", Core::I18n::LoadError());
+			}
+		} catch (...) {
+			logger::warn("language setup failed; the menu stays in English");
+		}
+	}
+
 	void Register()
 	{
 		const auto& env = Env::Get();
@@ -581,13 +727,17 @@ namespace Menu
 				// nothing to name pages after yet: one page that shows the problem,
 				// and every section once the file is fixed and reloaded
 				g_registered = { "*" };
-				SKSEMenuFramework::AddSectionItem("Settings", kThunks[0]);
+				SKSEMenuFramework::AddSectionItem(Core::I18n::Tr("Settings"), kThunks[0]);
 			} else {
 				for (std::size_t i = 0; i < g_model.Pages().size() && i < kMaxPages; ++i) {
 					g_registered.push_back(g_model.Pages()[i].section);
-					SKSEMenuFramework::AddSectionItem(g_model.Pages()[i].title, kThunks[i]);
+					SKSEMenuFramework::AddSectionItem(Core::I18n::Tr(g_model.Pages()[i].title), kThunks[i]);
 				}
 			}
+			// last page: the menu's own language, so Director stays first (its title
+			// follows the startup language; a switch changes the page text from the
+			// next frame, the sidebar next launch)
+			SKSEMenuFramework::AddSectionItem(Core::I18n::Tr("Language"), &LanguagePageThunk);
 			SKSEMenuFramework::AddEvent(&OnEvent, 0.0f);  // lives as long as the game
 			logger::info("Menu registered: section \"SLO VE\", {} page(s).", g_registered.size());
 		} catch (const std::exception& e) {
