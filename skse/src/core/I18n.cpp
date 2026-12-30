@@ -26,7 +26,8 @@ namespace Core::I18n
 			std::mutex                                           mutex;
 			std::filesystem::path                                dir;
 			std::string                                          autoLanguage;
-			std::vector<Language>                                languages{ Language{ "en", "English" } };
+			std::string                                          autoFallback;
+			std::vector<Language>                               languages{ Language{ "en", "English" } };
 			std::unordered_map<std::string, std::shared_ptr<const Table>> tables;
 			std::shared_ptr<const Table>                         current;
 			std::vector<std::shared_ptr<const Table>>            graveyard;
@@ -557,10 +558,12 @@ namespace Core::I18n
 
 		std::string ResolveAutoLocked(const State& a_state)
 		{
-			if (!a_state.autoLanguage.empty()) {
-				const auto match = MatchLanguage(a_state.languages, a_state.autoLanguage);
-				if (!match.empty()) {
-					return match;
+			for (const auto& want : { std::string_view{ a_state.autoLanguage }, std::string_view{ a_state.autoFallback } }) {
+				if (!want.empty()) {
+					const auto match = MatchLanguage(a_state.languages, want);
+					if (!match.empty()) {
+						return match;
+					}
 				}
 			}
 			return "en";
@@ -731,12 +734,13 @@ namespace Core::I18n
 		}
 	}
 
-	void Initialize(const std::filesystem::path& a_dir, std::string_view a_language)
+	void Initialize(const std::filesystem::path& a_dir, std::string_view a_language, std::string_view a_fallback)
 	{
 		auto&            state = Get();
 		std::scoped_lock lock{ state.mutex };
 		state.dir = a_dir;
 		state.autoLanguage = NormalizeCode(a_language);
+		state.autoFallback = NormalizeCode(a_fallback);
 		state.saveError.clear();
 		ScanLocked(state);
 		ReadChoiceLocked(state);
@@ -1023,6 +1027,7 @@ namespace Core::I18n
 		std::scoped_lock lock{ state.mutex };
 		state.dir.clear();
 		state.autoLanguage.clear();
+		state.autoFallback.clear();
 		state.languages = { Language{ "en", "English" } };
 		state.tables.clear();
 		state.current.reset();

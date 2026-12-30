@@ -52,7 +52,12 @@ String Function TrInt(String asKey, Int aiValue) Global
 	if pos < 0
 		return asKey
 	endif
-	return StringUtil.Substring(asKey, 0, pos) + aiValue + StringUtil.Substring(asKey, pos + 2)
+	;Substring's length 0 means "to the end", so a {} at the start takes no head
+	string head = ""
+	if pos > 0
+		head = StringUtil.Substring(asKey, 0, pos)
+	endif
+	return head + aiValue + StringUtil.Substring(asKey, pos + 2)
 EndFunction
 
 String Function TrIntNative(String asKey, Int aiValue) Global Native

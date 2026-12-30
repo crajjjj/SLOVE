@@ -45,6 +45,9 @@ Rules
    (or EnableJapanese / EnableKorean) and put the font file named by
    PrimaryFont in Data\SKSE\Plugins\Fonts. Without it those characters show
    as squares or question marks.
+8. The willpower messages in the top-left corner are drawn by the game's HUD,
+   with the game's own fonts, not the framework's. If the game itself is not
+   in your language, they need a font mod for the HUD as well.
 
 Checking your work
 ------------------

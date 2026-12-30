@@ -333,7 +333,7 @@
   "Language": "",
   "No translation files are installed yet. Put a <code>.json file in Data\\SKSE\\Plugins\\SLOVE\\lang and press Rescan.": "",
   "Now showing: {}": "",
-  "Auto follows the SKSE Menu Framework's language; if the framework names none, it follows the game. Now showing {}.": "",
+  "Auto follows the SKSE Menu Framework's language, or the game's when the framework names none or no translation for it is installed. Now showing {}.": "",
   "Rescan translation files": "",
   "Translation files: Data\\SKSE\\Plugins\\SLOVE\\lang\\<code>.json. template.json is the list of keys to translate and is never loaded as a language.": "",
   "The language choice could not be saved:": "",

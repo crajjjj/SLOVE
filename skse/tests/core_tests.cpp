@@ -1165,6 +1165,15 @@ namespace
 		Check(!I18n::LoadError().empty() && I18n::LoadError().find("bad.json") != std::string::npos, "a broken dictionary is reported");
 		Check(I18n::Languages().size() == 2, "template.json is not a language and the broken file is skipped", std::to_string(I18n::Languages().size()));
 
+		// auto: the framework's language, then the game's, then English
+		I18n::Initialize(work, "ko", "zh");
+		Check(I18n::LanguageCode() == "zh_CN", "auto falls through to the game language when the framework's has no dictionary", I18n::LanguageCode());
+		I18n::Initialize(work, "", "zh");
+		Check(I18n::LanguageCode() == "zh_CN", "auto follows the game language when the framework names none", I18n::LanguageCode());
+		I18n::Initialize(work, "ko", "fr");
+		Check(I18n::LanguageCode() == "en", "auto falls back to English when neither language has a dictionary", I18n::LanguageCode());
+		I18n::Initialize(work, "zh");
+
 		// language switching and the JSON config: written, read back, and auto means
 		// "no locale key", not an empty string
 		Check(I18n::SetLanguage("en"), "English can be selected");

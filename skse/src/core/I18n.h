@@ -27,11 +27,12 @@ namespace Core::I18n
 		std::string name;  // shown in the menu, from "$name" in the file or the code
 	};
 
-	// Load lang\*.json and the saved choice. a_language is the ISO code Auto
-	// resolved (the framework's glyph language, or the game's own language as
-	// its fallback). Errors never throw and never leave the menu empty: English
-	// is always there.
-	void Initialize(const std::filesystem::path& a_dir, std::string_view a_language);
+	// Load lang\*.json and the saved choice. Auto tries a_language (the
+	// framework's glyph language), then a_fallback (the game's own language),
+	// then English: a framework language with no dictionary installed does not
+	// hide one for the game's. Either may be empty. Errors never throw and never
+	// leave the menu empty: English is always there.
+	void Initialize(const std::filesystem::path& a_dir, std::string_view a_language, std::string_view a_fallback = {});
 
 	// Rescan lang\*.json and re-resolve the saved choice. For a translator who
 	// drops a file in while the game is running.

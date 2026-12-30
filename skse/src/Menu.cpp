@@ -590,7 +590,7 @@ namespace Menu
 				Ui::Spacing();
 				Colored(kHint, Core::I18n::FmtTr("Now showing: {}", name));
 				if (preference.empty()) {
-					Colored(kHint, Core::I18n::FmtTr("Auto follows the SKSE Menu Framework's language; if the framework names none, it follows the game. Now showing {}.", name));
+					Colored(kHint, Core::I18n::FmtTr("Auto follows the SKSE Menu Framework's language, or the game's when the framework names none or no translation for it is installed. Now showing {}.", name));
 				}
 				if (Ui::Button(IdLabel(Core::I18n::Tr("Rescan translation files"), "rescan").c_str())) {
 					Core::I18n::Reload();
@@ -677,20 +677,18 @@ namespace Menu
 			// [Fonts] glyph-language flags are the only language the framework makes
 			// visible to plugins, and they name the glyphs the menu can actually draw.
 			// When the framework names no single language (Default, or Custom with
-			// several ranges), fall back to the game's own parsed sLanguage.
+			// several ranges), or names one with no dictionary installed, Auto
+			// falls back to the game's own parsed sLanguage.
 			const auto frameworkLanguage = Core::I18n::ReadFrameworkLanguage(Env::Get().configDir.parent_path() / "SKSEMenuFramework.ini");
 			std::string gameLanguage;
-			if (frameworkLanguage.empty()) {
-				if (const auto ini = RE::INISettingCollection::GetSingleton()) {
-					if (const auto setting = ini->GetSetting("sLanguage:General")) {
-						if (const char* value = setting->GetString()) {
-							gameLanguage = value;
-						}
+			if (const auto ini = RE::INISettingCollection::GetSingleton()) {
+				if (const auto setting = ini->GetSetting("sLanguage:General")) {
+					if (const char* value = setting->GetString()) {
+						gameLanguage = value;
 					}
 				}
 			}
-			const auto language = frameworkLanguage.empty() ? Core::I18n::GameLanguageCode(gameLanguage) : frameworkLanguage;
-			Core::I18n::Initialize(Env::Get().configDir, language);
+			Core::I18n::Initialize(Env::Get().configDir, frameworkLanguage, Core::I18n::GameLanguageCode(gameLanguage));
 			logger::info("language: {} ({}), framework language '{}', game language '{}', {} dictionary file(s), choice '{}'",
 				Core::I18n::LanguageCode(), Core::I18n::LanguageName(), frameworkLanguage, gameLanguage,
 				Core::I18n::Languages().empty() ? 0 : Core::I18n::Languages().size() - 1, Core::I18n::Preference());

@@ -13,7 +13,7 @@ Open the Mod Control Panel with the framework's own key (**F1** unless you chang
 
 ## Language
 
-The **Language** page changes the menu text. English is built in; every translation is a file in `Data\SKSE\Plugins\SLOVE\lang\<code>.json`. The page lists what is installed, and **Auto** follows the language picked in SKSE Menu Framework (its `[Fonts]` glyph language in `SKSEMenuFramework.ini`), falling back to the game's own `sLanguage` when the framework names no single language.
+The **Language** page changes the menu text. English is built in; every translation is a file in `Data\SKSE\Plugins\SLOVE\lang\<code>.json`. The page lists what is installed, and **Auto** follows the language picked in SKSE Menu Framework (its `[Fonts]` glyph language in `SKSEMenuFramework.ini`), falling back to the game's own `sLanguage` when the framework names no single language, or names one with no translation installed.
 
 - **The choice is saved to `Data\SKSE\Plugins\SLOVE\userConfigs.json`**, next to the language files. That file holds only the settings you changed, so it does not exist until you pick a language. Auto removes the key again. If the write cannot be read back, the page says so in amber instead of pretending it saved.
 - **The page text changes at once; the sidebar title changes on the next launch.** SKSE Menu Framework builds its section list once at startup, so the **Language** entry keeps the name it had when the game started.
